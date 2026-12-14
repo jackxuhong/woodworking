@@ -28,7 +28,7 @@
 </head>
 <body>
 <h1>Combo: square table + gateleg extension</h1>
-<div class="sub">40" &times; 40" square alone, 78" with one leaf, 104" fully open; 30" high. Dimensions from README.md and combo_plan.md. Drag to rotate, scroll to zoom.</div>
+<div class="sub">40" &times; 40" square alone, 78" with one leaf, 104" fully open; 30" high. Dimensions from README.md and combo_plan.md. Drag to rotate, scroll to zoom. <a href="hinges.html" style="color:inherit">Hinge close-up</a></div>
 
 <div id="view"></div>
 <div class="controls">
@@ -59,8 +59,8 @@ const PARTS = {
   apr:  { n:'Apron',           wid:2.5,    len:29,     qty:2,  c:'#9b59b6' },
   leg:  { n:'Cabinet leg',     wid:3.5,    len:29.25,  qty:4,  c:'#e67e22' },
   str:  { n:'Stretcher',       wid:2.5,    len:29,     qty:2,  c:'#d35400' },
-  gls:  { n:'Gate leg stile',  wid:3.5,    len:29.25,  qty:2,  c:'#2ecc71' },
-  ghs:  { n:'Gate hinge stile', wid:2.5, len:28.75, qty:2, c:'#27ae60' },
+  gls:  { n:'Gate leg stile',  wid:3.5,    len:29,     qty:2,  c:'#2ecc71' },
+  ghs:  { n:'Gate hinge stile', wid:2.5, len:28.5, qty:2, c:'#27ae60' },
   rail: { n:'Gate rail',       wid:2.5,    len:14,     qty:4,  c:'#16a085' },
   sqt:  { n:'Square top', wid:40, len:40, qty:1, c:'#f39c12' },
   sqw:  { n:'Sq leg wide',     wid:3.5,    len:29.25,  qty:4,  c:'#c0392b' },
@@ -261,9 +261,9 @@ function solid(parent, g, x, y, z, m) {
 // Leg preview: a 3/4" strip whose width runs along `axis` from the straight edge `f` toward `dir`.
 // Tapers from width w at 26 3/4" high to wb at the floor. Both versions are built; the checkbox picks one.
 const legs = [];
-function leg(parent, axis, f, dir, w, wb, c) {
+function leg(parent, axis, f, dir, w, wb, c, top = 29.25) {
   for (const tapered of [false, true]) {
-    const shape = new THREE.Shape([[0, 0], [tapered ? wb : w, 0], [w, 26.75], [w, 29.25], [0, 29.25]]
+    const shape = new THREE.Shape([[0, 0], [tapered ? wb : w, 0], [w, 26.75], [w, top], [0, top]]
       .map(([u, y]) => new THREE.Vector2(f + dir * u, y)));
     const g = new THREE.ExtrudeGeometry(shape, { depth: 0.75, bevelEnabled: false });
     g.translate(0, 0, -0.375);
@@ -286,7 +286,7 @@ for (const s of [-1, 1]) {
   for (const e of [-1, 1]) leg(scene, 'z', e * 14.5, e, 3.5, 2, x); // taper the outer edge: stretcher joint stays square
   box(scene, 0.75, 2.5, 29, x, 28, 0);
   box(scene, 0.75, 2.5, 29, x, 5.5, 0);
-  box(scene, 0.75, 20, 2.5, x, 16.75, s); // post behind the gate hinge
+  box(scene, 0.75, 20, 2.5, x, 16.75, s * 1.25); // post behind the gate hinge
 }
 // Cross rails: two low ones set in for foot room, one under the top in the middle.
 for (const s of [-1, 1]) {
@@ -305,10 +305,11 @@ for (const s of [-1, 1]) {
 const sides = [-1, 1].map(s => {
   const leaf = group(s * 6, 29.25, 0);
   slab(leaf, 26, 40, s * 13, 0.375, 0, [[s, -1], [s, 1]]);
-  const g = group(s * 5.5, 0, s * 1.625); // local +x runs along the gate from its pivot
-  box(g, 2.5, 28.75, 0.75, 0.875, 14.875, 0);          // hinge stile
-  leg(g, 'x', 16.125, 1, 3.5, 2, 0);                 // leg stile, outer edge tapers
-  for (const y of [5.5, 28]) box(g, 14, 2.5, 0.75, 9.125, y, 0);
+  const g = group(s * 5.125, 0, s * 2); // origin is the hinge pin: local +x runs along the gate, +z across its thickness
+  box(g, 2.5, 28.5, 0.75, 1.25, 14.75, 0.375);          // hinge stile
+  leg(g, 'x', 16.5, 1, 3.5, 2, 0.375, 29);                 // leg stile, outer edge tapers
+  for (const y of [5.5, 27.75]) box(g, 14, 2.5, 0.75, 9.5, y, 0.375);
+  for (const x of [2.9, 9.8, 17.4]) box(leaf, 3, 0.25, 2.25, s * x, -0.125, s * 3.125); // pads on the gate: two on the top rail, one over the leg
   return { s, leaf, g };
 });
 
@@ -406,7 +407,7 @@ function measure(up, joined, sx) {
   // Gate details, on one open gate. The leg stile's outer edge is 25 1/8" from the centre line.
   const i = up.indexOf(true);
   if (i >= 0) {
-    const s = i ? 1 : -1, z = s * 1.625;
+    const s = i ? 1 : -1, z = s * 2.375;
     dim([s * 25.125, 27, z], [s * 32, 27, z], [0, 1, 0], '6 7/8"', [0, -3, 0], 7);    // leaf beyond the leg
     dim([s * 7.625, 18, z], [s * 21.625, 18, z], [0, 1, 0], '14"', [0, 0, 0], 7);     // between the stiles
     dim([s * 19, 0, z], [s * 19, 4.25, z], [1, 0, 0], '4 1/4"', [-s * 4.5, 0, 0], 7); // floor to lower rail
