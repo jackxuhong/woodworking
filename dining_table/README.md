@@ -4,6 +4,8 @@ Based on the [IKEA NORDEN](https://www.ikea.com/ca/en/p/norden-gateleg-table-bir
 
 **Status: paper design. Mock up one gate and hinge from scrap before cutting stock.**
 
+**Tipping risk:** with a leaf up, roughly 45 to 65 lb pushing down on an outer corner of that leaf can tip the table (estimated, taking the table as about 77 lb). Don't lean, sit or climb on the corners. The two-gate version below raises the limit to roughly 90 lb.
+
 ## Finished dimensions
 
 | | This table | NORDEN |
@@ -89,7 +91,7 @@ The leg with its spacer crosses under the joint 14 1/2" to 18" from the middle o
 ## Construction
 
 1. **Cabinet sides.** Join each apron between two legs, with the stretcher between the legs near the floor and the hinge post between stretcher and apron, behind where the gate hinge goes. Every joint is glue and two 3/8" dowels, about 1" into each piece (a self-centering doweling jig keeps the faces flush). Dry-fit, then clamp until set.
-2. **Cabinet.** Join the two sides with the three cross rails, two dowels in each end: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
+2. **Cabinet.** Join the two sides with the three cross rails, two dowels in each end (only 1/2" deep into the face of the cabinet side, which is 3/4" thick, so cut these dowels to 1 1/2"): two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
 3. **Centre top.** Glue it on and screw up into it through the aprons, and through pocket holes on the inside face at the top of each leg. This joint holds the leg tops square, so don't skip it. It overhangs 2" at each end and 7/8" at each side.
 4. **Gates.** Two stiles and two rails each, two dowels at every corner. These joints carry the leaves, so clamp them flat and square. Hinge to opposite cabinet faces, gate end 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile stops 1/2" above the floor so it doesn't drag, and the whole gate stops 1/4" below the tops (see Hinges).
 5. **Leaves.** Three butt hinges each, then the stops (see Hinges).
