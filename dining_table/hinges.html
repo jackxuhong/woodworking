@@ -36,9 +36,9 @@
 <p><b>The whole side.</b></p>
 <svg id="plan" viewBox="0 0 640 560"></svg>
 
-<h2>3. Leg spacer, stop and catch: cut through the top of the gate leg (same slider as 2)</h2>
+<h2>3. Leg spacer, stop and locking bolt: cut through the top of the gate leg (same slider as 2)</h2>
 <svg id="pad" viewBox="0 0 540 260"></svg>
-<p>A 1/4" spacer on top of the gate leg fills the gap under the leaf. The leg slides under the raised leaf until it meets the stop, and the ball of the catch clicks up into a hole in the leaf. Pull the leg firmly to release it.</p>
+<p>A 1/4" spacer on top of the gate leg fills the gap under the leaf. The leg slides under the raised leaf until it meets the stop, and the bolt on the leg's outer edge goes up into a hole in the leaf. That locks the leg. Pull the bolt down before closing the gate.</p>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -111,17 +111,18 @@ function gate() {
 
   // Section through the leg: u = along the table length, v = height.
   const s = view(0, 30.4, 90), z = 2 - 18.25 * Math.cos(a) + 0.375 * Math.sin(a); // z = middle of the gate leg
-  // Ball catch in the top of the leg: up in the leaf's hole when home, pushed flush by the leaf on the way.
-  const home = $('gate').value === '90', ball = home ? 29.27 : 29.12;
+  // Locking bolt: down while the gate swings, pushed up into the leaf's hole once home.
+  const home = $('gate').value === '90', top = home ? 29.6 : 28.95;
   $('pad').innerHTML =
     s.rect(0, 29.25, 6, 0.75, WOOD) +
-    s.rect(2.22, 29.25, 0.31, 0.17, '#f4f2ee') +
+    s.rect(2.18, 29.25, 0.39, 0.4, '#f4f2ee') +
     s.rect(2.75, 28.75, 0.5, 0.5, PAD) +
     s.rect(z - 0.375, 27.5, 0.75, 1.5, PINE) +
     s.rect(z - 0.375, 29, 0.75, 0.25, PAD) +
-    s.dot(z, ball, 0.13, '#999') +
+    s.rect(z - 0.15, top - 2, 0.3, 2, '#555a60') +
+    s.rect(z - 0.35, 27.6, 0.7, 1.2, '#888e96') +
     s.text(0.2, 29.55, 'leaf') + s.text(3.35, 28.9, 'stop') +
-    (home ? s.text(1.9, 29.55, 'ball catch', 'end') + s.text(1.9, 28.9, 'spacer', 'end') : '') +
+    (home ? s.text(1.9, 28.1, 'locking bolt', 'end') + s.text(1.9, 28.9, 'spacer', 'end') : '') +
     (z > 0.5 ? s.text(z, 27.75, 'gate leg', 'middle') : s.text(0.2, 27.75, '← gate leg on its way'));
 }
 

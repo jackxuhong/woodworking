@@ -30,7 +30,7 @@ Seats 6 open (snug), 2–4 with one leaf.
 | 1 sheet 4×8 × 3/4" **oak veneer** ply | centre top and leaves: dark stain, semi-gloss clear coat |
 | Poplar boards, 8 ft: 1×3 (3/4" × 2 1/2") and 1×4 (3/4" × 3 1/2") | everything painted white: cabinet and gates |
 
-Hardware: 6 narrow butt hinges for the leaves, 4 door hinges for the gates, oak edge banding (about 50 ft, tops only), 3/8" × 2" fluted dowels (about 60), pocket screws for the centre top, 2 bullet (ball) catches, about 5/16".
+Hardware: 6 narrow butt hinges for the leaves, 4 door hinges for the gates, oak edge banding (about 50 ft, tops only), 3/8" × 2" fluted dowels (about 60), pocket screws for the centre top, 2 small barrel bolts for the gate legs (see Hinges).
 
 ## 3/4" parts
 
@@ -76,13 +76,13 @@ Mortising is optional. Surface-mounted, the closed gate sits about 3/16" off the
 
 **To see how they work, open [hinges.html](hinges.html)**: drawings with sliders for the leaf and the gate.
 
-### Leg spacer, stop and catch
+### Leg spacer, stop and locking bolt
 
 Nothing goes under the leaf except the stop.
 
 - **Spacer:** a 3 1/2 × 3/4 piece of 1/4" plywood offcut, glued and pinned on top of each gate leg. It brings the leg up to the underside of the leaf. Sand a ramp on the edge that goes under the leaf first.
 - **Stop:** a 1/2" square strip of poplar offcut, about 3" long, glued and screwed under the leaf against the far face of the open leg. Hang the gates first and mark it from the leg, since the position depends on the hinge (about 2 3/4" to 3" from the middle of the leaf's length).
-- **Catch:** a 5/16" bullet (ball) catch bored into the top of the leg through the spacer, clicking into a shallow hole in the leaf. It holds the leg against a bump; a hard kick will still move it, and a firm pull releases it.
+- **Locking bolt:** a small spring-loaded barrel bolt, about 2" long and no wider than 3/4", screwed upright to the outer edge of the gate leg near the top, with 5/8" screws. It goes up at least 1/4" past the spacer into a hole in the leaf (about 3/8" deep), which locks the leg in both directions. Pull it down before closing the gate. A rounded tip lets it ride under the leaf and snap in by itself; with a flat tip, hold it down while you open the gate. Hang the gate first and mark the hole from the bolt. If the bolt has no spring, choose one whose knob turns into a notch, so it can't drop by itself.
 
 The leg with its spacer crosses under the joint 14 1/2" to 18" from the middle of the leaf, which is why the end hinges sit 7" in. The gate rails and hinge stile stay 1/4" short and pass under the other hinges.
 

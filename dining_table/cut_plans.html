@@ -227,6 +227,7 @@ const oak = new THREE.MeshStandardMaterial({ map: oakTexture(), roughness: 0.32,
 const white = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x999999 });
 const edge = new THREE.LineBasicMaterial({ color: 0x8a817a });
 const hinge = new THREE.MeshBasicMaterial({ color: 0xe0301f }); // unlit, so it stays bright underneath
+const metal = mat(0x555a60);
 
 function box(parent, w, h, d, x, y, z, m = white) {
   return solid(parent, new THREE.BoxGeometry(w, h, d), x, y, z, m);
@@ -324,7 +325,10 @@ const sides = [-1, 1].map(s => {
     box(g, 1.5, 3, 0.1, 0.75, y, 0, hinge);              // flap on the gate
     solid(scene, new THREE.CylinderGeometry(0.2, 0.2, 3), s * 5, y, s * 2, hinge);
   }
-  return { s, leaf, g };
+  // Locking bolt on the leg's outer edge; the rod goes up into the leaf when the gate is fully open.
+  box(g, 0.25, 2, 0.7, 20.125, 27.9, 0.375, metal);
+  const rod = solid(g, new THREE.CylinderGeometry(0.15, 0.15, 2), 20.2, 27.95, 0.375, metal);
+  return { s, leaf, g, rod };
 });
 
 // Square table: 40 x 40 top, 35 x 35 frame, L legs with the aprons behind their flanges.
@@ -453,10 +457,11 @@ radius.addEventListener('input', () => {
   pose();
 });
 function pose() {
-  sides.forEach(({ s, leaf, g }, i) => {
+  sides.forEach(({ s, leaf, g, rod }, i) => {
     const t = +inputs[i].value;
     leaf.rotation.z = -s * (1 - Math.min(1, t * 2)) * Math.PI / 2;
     const a = Math.max(0, t * 2 - 1) * Math.PI / 2;
+    rod.position.y = t === 1 ? 28.6 : 27.95;
     g.rotation.y = Math.atan2(s * Math.cos(a), s * Math.sin(a));
   });
   // Joined: square's edge meets the right leaf end (x = 32). Otherwise it stands apart.
