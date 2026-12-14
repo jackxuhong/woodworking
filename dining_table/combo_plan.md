@@ -23,6 +23,7 @@ Check the room first: at full length you want about 3' around it for chairs, rou
 - **Legs:** L-shaped, a 3" strip and a 2 1/4" strip glued into a 3" × 3" corner.
 - **Aprons:** 3" tall, set behind the leg flanges, glued and screwed face to face. Knee clearance is 26 1/4".
 - Screw the top on through pocket holes in the aprons.
+- **Taper** the two inside faces of each leg below the aprons, from 3" to 1 3/4" at the floor.
 
 | Part (3/4") | Qty | Size (width × length) |
 |---|---|---|
@@ -46,7 +47,7 @@ Tops are **oak veneer ply** with a dark stain and semi-gloss clear coat. Everyth
 |---|---|
 | Oak, 4×8 | leaf, centre top, leaf |
 | Oak, 4×4 | square top |
-| Birch, 4×8 | all white parts for both tables, in three rows (about 93 3/4" of the 96") |
+| Birch, 4×8 | all white parts for both tables, in three rows (about 94 1/4" of the 96") |
 
 ## Trade-offs
 
