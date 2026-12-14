@@ -38,7 +38,6 @@
   <label><input type="checkbox" id="join" checked> Join when the right leaf is up</label>
   <label>Left side <input type="range" id="left" min="0" max="1" step="0.01" value="1"></label>
   <label>Right side <input type="range" id="right" min="0" max="1" step="0.01" value="1"></label>
-  <label>Drawers <input type="range" id="drawers" min="0" max="1" step="0.01" value="0"></label>
 </div>
 
 <h2>Cut plans</h2>
@@ -59,18 +58,12 @@ const PARTS = {
   gls:  { n:'Gate leg stile',  wid:3,      len:29.25,  qty:2,  c:'#2ecc71' },
   ghs:  { n:'Gate hinge stile',wid:3,      len:28.75,  qty:2,  c:'#27ae60' },
   rail: { n:'Gate rail',       wid:3,      len:14,     qty:4,  c:'#16a085' },
-  face: { n:'Face',            wid:2.8125, len:8.5,    qty:6,  c:'#e74c3c' },
   sqt:  { n:'Square top',      wid:40,     len:40,     qty:1,  c:'#f39c12' },
   sqw:  { n:'Sq leg wide',     wid:3,      len:29.25,  qty:4,  c:'#c0392b' },
   sqn:  { n:'Sq leg narrow',   wid:2.25,   len:29.25,  qty:4,  c:'#e74c3c' },
   sqal: { n:'Sq apron long',   wid:3,      len:33.5,   qty:2,  c:'#8e44ad' },
   sqas: { n:'Sq apron short',  wid:3,      len:32,     qty:2,  c:'#af7ac5' },
-  deck: { n:'Drawer deck',     wid:8.75,   len:36,     qty:1,  c:'#8e6e53' },
-  div:  { n:'Divider',         wid:8.75,   len:9,      qty:1,  c:'#a1887f' },
-  ds:   { n:'Drawer side',     wid:2,      len:15.25,  qty:12, c:'#3498db' },
-  dfb:  { n:'Drawer F/B',      wid:2,      len:7.5,    qty:12, c:'#5dade2' },
-  run:  { n:'Runner',          wid:0.5,    len:16,     qty:8,  c:'#f1c40f' },
-  btm:  { n:'Drawer bottom',   wid:8.5,    len:15.25,  qty:6,  c:'#95a5a6' }
+  brace:{ n:'Centre brace',    wid:8.75,   len:9,      qty:1,  c:'#8e6e53' }
 };
 
 const col = (...p) => ({ p });
@@ -89,16 +82,9 @@ const SHEETS = [
   { name: '3/4" birch 4x8: white parts', w: 48, h: 96, rows: [
     row(...rep(4, () => col('leg')), ...rep(2, () => col('gls')), ...rep(2, () => col('ghs')),
         ...rep(2, () => col('str')), ...rep(2, () => col('rail','rail')),
-        ...rep(2, () => col('face','face','face')), col('tie','tie')),
+        col('tie','tie','brace')),
     row(col('apr'), col('apr'), ...rep(4, () => col('sqw')), ...rep(4, () => col('sqn'))),
     row(col('sqal'), col('sqal'), col('sqas'), col('sqas'))
-  ]},
-  { name: '1/2" 4x4', w: 48, h: 48, rows: [
-    row(col('deck'), col('div'), ...rep(6, () => col('ds','ds')),
-        ...rep(3, () => col('dfb','dfb','dfb','dfb')), ...rep(4, () => col('run','run')))
-  ]},
-  { name: '1/4" 2x4', w: 24, h: 48, rows: [
-    row(col('btm','btm','btm'), col('btm','btm','btm'))
   ]}
 ];
 
@@ -231,7 +217,7 @@ function oakTexture() {
 }
 const room = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 const oak = new THREE.MeshStandardMaterial({ map: oakTexture(), roughness: 0.32, envMap: room, envMapIntensity: 0.55 });
-const white = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x999999 }), knob = mat(0x555555);
+const white = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x999999 });
 const edge = new THREE.LineBasicMaterial({ color: 0x8a817a });
 
 function box(parent, w, h, d, x, y, z, m = white) {
@@ -274,24 +260,7 @@ for (const s of [-1, 1]) {
   box(scene, 0.75, 3, 30, x, 5.5, 0);
 }
 for (const z of [-12, 12]) box(scene, 8.75, 3, 0.75, 0, 5.5, z);
-box(scene, 8.75, 0.5, 36, 0, 20, 0);
-box(scene, 8.75, 9, 0.5, 0, 24.75, 0);
-
-// Six drawers, three at each end.
-const drawers = [];
-const gap = (9 - 3 * 2.8125) / 4;
-for (const e of [-1, 1]) for (let i = 0; i < 3; i++) {
-  const d = group(0, 20.25 + gap + i * (2.8125 + gap), 0);
-  box(d, 8.5, 2.8125, 0.75, 0, 1.40625, e * 17.625, white);
-  box(d, 8.5, 0.25, 15.25, 0, 0.125, e * 9.625);
-  for (const s of [-1, 1]) box(d, 0.5, 2, 15.25, s * 4, 1.25, e * 9.625);
-  box(d, 7.5, 2, 0.5, 0, 1.25, e * 2.25);
-  box(d, 7.5, 2, 0.5, 0, 1.25, e * 17);
-  const k = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), knob);
-  k.position.set(0, 1.4, e * 18.4);
-  d.add(k);
-  drawers.push({ d, e });
-}
+box(scene, 8.75, 9, 0.75, 0, 24.75, 0); // centre brace
 
 // Leaves hinge under the centre top edge; one gate per side, pivot 16" from one cabinet end.
 const sides = [-1, 1].map(s => {
@@ -318,7 +287,7 @@ for (const e of [-1, 1]) {
 
 // Each side slider: first half lifts the leaf, second half swings the gates out under it.
 // (The gates can't swing while the leaf hangs in front of them.)
-const inputs = ['left', 'right', 'drawers'].map(id => document.getElementById(id));
+const inputs = ['left', 'right'].map(id => document.getElementById(id));
 const join = document.getElementById('join');
 function pose() {
   sides.forEach(({ s, leaf, g }, i) => {
@@ -329,7 +298,6 @@ function pose() {
   });
   // Joined: square's edge meets the right leaf end (x = 32). Otherwise it stands apart.
   square.position.x = join.checked && +inputs[1].value === 1 ? 52 : 76;
-  for (const { d, e } of drawers) d.position.z = e * inputs[2].value * 11;
   renderer.render(scene, camera);
 }
 [...inputs, join].forEach(el => el.addEventListener('input', pose));

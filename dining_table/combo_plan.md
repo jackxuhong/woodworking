@@ -1,6 +1,6 @@
 # Combo: square table + gateleg extension
 
-An everyday square table for 4, plus the [gateleg table](README.md) (**one gate per leaf**) that joins onto it for guests. The gateleg folds away as a narrow side table with drawers when not needed.
+An everyday square table for 4, plus the [gateleg table](README.md) (**one gate per leaf**) that joins onto it for guests. The gateleg folds away as a narrow side table when not needed.
 
 **Status: drawn in [cut_plans.html](cut_plans.html), not mocked up.**
 
@@ -47,8 +47,6 @@ Tops are **oak veneer ply** with a dark stain and semi-gloss clear coat. Everyth
 | Oak, 4×8 | leaf, centre top, leaf |
 | Oak, 4×4 | square top |
 | Birch, 4×8 | all white parts for both tables, in three rows (about 93 3/4" of the 96") |
-
-The 1/2" and 1/4" stock for the drawers is unchanged.
 
 ## Trade-offs
 
