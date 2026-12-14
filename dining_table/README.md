@@ -17,7 +17,7 @@ Seats 6 open (snug), 2–4 with one leaf.
 
 - Centre top 12" × 40", leaves 26" × 40" each.
 - Outer leaf corners rounded to a 2" radius after cutting.
-- Centre cabinet 36" long × 10 1/4" wide, so each folded gate (3/4") sits under the centre top, inside the hanging leaf.
+- Centre cabinet 36" long × 10" wide, so each folded gate (3/4") sits under the centre top, inside the hanging leaf.
 - Gates are 20" long. The gate leg lands about 70% of the way out, leaving ~7" of leaf beyond it.
 - Hanging leaves clear the floor by about 3".
 
@@ -45,7 +45,7 @@ Sizes are width × length. Poplar parts use the full board width, so they only n
 | Gate leg stile | 2 | 3 1/2 × 29 | 1×4 |
 | Gate hinge stile | 2 | 2 1/2 × 28 1/2 | 1×3 |
 | Gate rail | 4 | 2 1/2 × 14 | 1×3 |
-| Cross rail | 3 | 2 1/2 × 8 3/4 | 1×3 |
+| Cross rail | 3 | 2 1/2 × 8 1/2 | 1×3 |
 
 Legs taper below 26 3/4" from 3 1/2" wide to 2" at the floor: the outer edge on the cabinet and gate legs.
 
@@ -61,31 +61,30 @@ Legs taper below 26 3/4" from 3 1/2" wide to 2" at the floor: the outer edge on 
 
 ## Hinges
 
-The leaf hinges need no mortising: they sit on the surface with their pins hanging below the tops, and the gates are 1/4" short of the underside so they pass beneath. A pad under each leaf fills that gap where the gate comes to rest.
+The leaf hinges need no mortising: they sit on the surface with their pins hanging below the tops, and the gates are 1/4" short of the underside so they pass beneath. A spacer on top of each gate leg fills that gap.
 
 | Where | Hinge | Qty |
 |---|---|---|
-| Leaf to centre top | Plain butt hinge, about 2" long, each side no wider than 7/8". **Not** a drop-leaf hinge. | 6 (3 per leaf: 4" from each end and in the middle) |
+| Leaf to centre top | Plain butt hinge, about 2" long, each side no wider than 7/8". **Not** a drop-leaf hinge. | 6 (3 per leaf: 7" from each end and in the middle) |
 | Gate to cabinet | Door hinge, 3" or 3 1/2" (no-mortise type if you don't want to chisel) | 4 (2 per gate: near the top and bottom) |
 
 Because the pin is below the joint, the leaf swings down without its edge touching the centre top. The gate hinges are hung like door hinges. One flap screws to the cabinet face, the other to the face of the hinge stile that lies against it, with the knuckle just past the end of the gate. Closed, the flaps fold together between gate and cabinet; open, they make an L. The top hinge lands on the apron and hinge post, the bottom one on the post and stretcher.
 
-Mortise the flaps flush, or use no-mortise hinges. Surface-mounted ordinary hinges hold the closed gate about 3/16" off the cabinet, where it almost touches the hanging leaf.
+Mortising is optional. Surface-mounted, the closed gate sits about 3/16" off the cabinet and still clears the hanging leaf by about 1/8"; mortised or no-mortise hinges give more room.
 
 **To see how they work, open [hinges.html](hinges.html)**: drawings with sliders for the leaf and the gate.
 
-### Pads under each leaf
+### Leg spacer, stop and catch
 
-Three per leaf. The one over the gate leg does the main work:
+Nothing goes under the leaf except the stop.
 
-- Cut from a 1/4" plywood offcut, about 3" × 2 1/4". Sand a ramp on the edge the gate arrives from.
-- Glue and screw it under the leaf so it covers the whole top of the open gate leg: its near edge 2" from the middle of the leaf's length, sanded side first. It then clears the closed gate when the leaf hangs.
-- Glue a thin strip across the pad as the stop, against the far face of the open leg. Hang the gates first and mark the position from the leg, since it depends on the hinge (about 3" from the middle).
-- **Catch:** a 5/16" bullet (ball) catch bored into the top end of the gate leg, clicking into a hole in the pad. It holds the leg against a bump; a hard kick will still move it, and a firm pull releases it. Nothing sticks out of either face, so the gate still folds flat.
+- **Spacer:** a 3 1/2 × 3/4 piece of 1/4" plywood offcut, glued and pinned on top of each gate leg. It brings the leg up to the underside of the leaf. Sand a ramp on the edge that goes under the leaf first.
+- **Stop:** a 1/2" square strip of poplar offcut, about 3" long, glued and screwed under the leaf against the far face of the open leg. Hang the gates first and mark it from the leg, since the position depends on the hinge (about 2 3/4" to 3" from the middle of the leaf's length).
+- **Catch:** a 5/16" bullet (ball) catch bored into the top of the leg through the spacer, clicking into a shallow hole in the leaf. It holds the leg against a bump; a hard kick will still move it, and a firm pull releases it.
 
-The other two rest on the gate's top rail, about 3" and 10" out from the leaf hinge, in the same position across the leaf (near edge 2" from the middle, no stop or catch). They stiffen the leaf, but they do **not** take load off the gate hinges: weight on the rail near the pivot goes into the hinges, while weight over the leg goes to the floor. Make them a paper's thickness thinner than the leg pad so the leg carries first.
+The leg with its spacer crosses under the joint 14 1/2" to 18" from the middle of the leaf, which is why the end hinges sit 7" in. The gate rails and hinge stile stay 1/4" short and pass under the other hinges.
 
-**Buy the hinges first** and measure how far the pin sticks down. If it's more than 3/16", make the gates shorter and the pad thicker to match.
+**Buy the hinges first** and measure how far the pin sticks down. If it's more than 3/16", make the gates shorter and the spacer thicker to match.
 
 ## Construction
 
@@ -93,11 +92,11 @@ The other two rest on the gate's top rail, about 3" and 10" out from the leaf hi
 2. **Cabinet.** Join the two sides with the three cross rails, two dowels in each end: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
 3. **Centre top.** Glue it on and screw up into it through the aprons, and through pocket holes on the inside face at the top of each leg. This joint holds the leg tops square, so don't skip it. It overhangs 2" at each end and 7/8" at each side.
 4. **Gates.** Two stiles and two rails each, two dowels at every corner. These joints carry the leaves, so clamp them flat and square. Hinge to opposite cabinet faces, gate end 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile stops 1/2" above the floor so it doesn't drag, and the whole gate stops 1/4" below the tops (see Hinges).
-5. **Leaves.** Three butt hinges each, then the pads and stop (see Hinges).
+5. **Leaves.** Three butt hinges each, then the stops (see Hinges).
 
 ## Option: shelf or slide-out tray
 
-Still being decided, so it is not in the cut plan; it can be fitted after the table is built. The 3D view has a checkbox for the shelf version: two 2 1/2 × 34 side walls screwed to the legs and posts with 23" clear underneath, two 1 × 7 1/4 end walls, and an 8 3/4 × 34 bottom of 1/4" ply.
+Still being decided, so it is not in the cut plan; it can be fitted after the table is built. The 3D view has a checkbox for the shelf version: two 2 1/2 × 34 side walls screwed to the legs and posts with 23" clear underneath, two 1 × 7 end walls, and an 8 1/2 × 34 bottom of 1/4" ply.
 
 ## Variant: two gate legs per leaf
 
@@ -126,7 +125,7 @@ With six legs on the floor, fit adjustable feet to the gate legs so it doesn't r
 
 ## Things to watch
 
-- **Knee room at the cabinet ends is narrow:** 8 3/4" between the sides, 26 3/4" high.
+- **Knee room at the cabinet ends is narrow:** 8 1/2" between the sides, 26 3/4" high.
 - **Narrow boards split when screwed near an end.** Pilot every hole and glue where you can.
 - **Poplar dents more easily than plywood faces.** Prime before painting.
 - **Pick straight boards**, and save the flattest for the gates and legs.
