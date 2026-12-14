@@ -20,18 +20,18 @@ Check the room first: at full length you want about 3' around it for chairs, rou
 
 - Top 40" × 40" oak veneer ply, overhanging the 35" frame 2 1/2" all round.
 - **Round corners**, 2" radius: all four on the square top and the two outer corners of each gateleg leaf. Cut square first, then round.
-- **Legs:** L-shaped, a 3" strip and a 2 1/4" strip glued into a 3" × 3" corner.
-- **Aprons:** 3" tall, set behind the leg flanges, glued and screwed face to face. Knee clearance is 26 1/4".
+- **Legs:** L-shaped, a 1×4 and a 1×3 glued and clamped into a 3 1/2" × 3 1/4" corner, no fasteners. No ripping.
+- **Aprons:** 2 1/2" tall, set behind the leg flanges and glued face to face, with two 1 1/4" screws from inside at each joint. Knee clearance is 26 3/4".
 - Screw the top on through pocket holes in the aprons.
-- **Taper** the two inside faces of each leg below the aprons, from 3" to 1 3/4" at the floor.
+- **Taper** the two inside faces of each leg below the aprons, to a 2" × 2" foot (1×4 face from 3 1/2" to 2", 1×3 face from 2 1/2" to 1 1/4").
 
 | Part (3/4") | Qty | Size (width × length) |
 |---|---|---|
 | Top (oak) | 1 | 40 × 40 |
-| Leg strip, wide | 4 | 3 × 29 1/4 |
-| Leg strip, narrow | 4 | 2 1/4 × 29 1/4 |
-| Apron, long | 2 | 3 × 33 1/2 |
-| Apron, short | 2 | 3 × 32 |
+| Leg strip, wide (1×4) | 4 | 3 1/2 × 29 1/4 |
+| Leg strip, narrow (1×3) | 4 | 2 1/2 × 29 1/4 |
+| Apron, long (1×3) | 2 | 2 1/2 × 33 1/2 |
+| Apron, short (1×3) | 2 | 2 1/2 × 32 |
 
 ## Joining the two
 
@@ -41,13 +41,14 @@ Check the room first: at full length you want about 3' around it for chairs, rou
 
 ## Material and finish
 
-Tops are **oak veneer ply** with a dark stain and semi-gloss clear coat. Everything else is birch ply painted white. Buy them in the **same actual thickness**, and the two oak pieces together so the colour matches.
+Tops are **oak veneer ply** with a dark stain and semi-gloss clear coat. Everything else is poplar, primed and painted white. Buy the two oak pieces together so the colour matches.
 
 | Stock (3/4") | Cut into |
 |---|---|
 | Oak, 4×8 | leaf, centre top, leaf |
 | Oak, 4×4 | square top |
-| Birch, 4×8 | all white parts for both tables, in three rows (about 94 1/4" of the 96") |
+| Poplar 1×3, 8 ft | 6 boards (buy 8): white parts for both tables |
+| Poplar 1×4, 8 ft | 4 boards (buy 5): all the tapered legs of both tables |
 
 ## Trade-offs
 

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateleg hinges close-up</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 20px; background: #fff; color: #222; max-width: 980px; }
+  h1 { font-size: 20px; } h2 { font-size: 15px; margin: 28px 0 4px; }
+  p { font-size: 14px; line-height: 1.5; margin: 4px 0 8px; }
+  svg { width: 100%; height: auto; background: #f4f2ee; display: block; }
+  label { display: flex; gap: 10px; align-items: center; font-size: 14px; margin: 8px 0; }
+  input[type=range] { flex: 1; max-width: 360px; }
+  .key span { display: inline-block; margin-right: 14px; font-size: 13px; }
+  .key i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<h1>Gateleg hinges, close up</h1>
+<p>The leaf hinges screw onto the surface. The gate hinges are hung like door hinges. <a href="cut_plans.html">Back to the cut plans and full table</a></p>
+<div class="key">
+  <span><i style="background:#c79a5b"></i>oak top</span><span><i style="background:#fff;border:1px solid #777"></i>poplar</span>
+  <span><i style="background:#c0392b"></i>hinge</span><span><i style="background:#2980b9"></i>leg spacer and stop</span>
+</div>
+
+<h2>1. Leaf hinge: cut through the joint, seen from the end of the table</h2>
+<label>Leaf down <input type="range" id="leaf" min="0" max="90" value="90"> up</label>
+<label>How far your hinge sticks down <input type="range" id="pin" min="0.125" max="0.375" step="0.0625" value="0.1875"> <output id="pinOut"></output></label>
+<svg id="joint" viewBox="0 0 540 360"></svg>
+<p id="verdict"></p>
+
+<h2>2. Gate hinge: looking down on one side</h2>
+<label>Gate closed <input type="range" id="gate" min="0" max="90" value="45"> open</label>
+<p><b>Close-up of the corner.</b> A 3" or 3 1/2" door hinge, two per gate. One flap is screwed to the cabinet face, the other to the face of the gate that lies against it. Closed, the flaps fold together between the two. Open, they make an L. Mortise them in, or use no-mortise hinges, so the closed gate lies close to the cabinet.</p>
+<svg id="corner" viewBox="0 0 540 360"></svg>
+<p><b>The whole side.</b></p>
+<svg id="plan" viewBox="0 0 640 560"></svg>
+
+<h2>3. Leg spacer, stop and locking bolt: cut through the top of the gate leg (same slider as 2)</h2>
+<svg id="pad" viewBox="0 0 540 260"></svg>
+<p>A 1/4" spacer on top of the gate leg fills the gap under the leaf. The leg slides under the raised leaf until it meets the stop, and the bolt on the leg's outer edge goes up into a hole in the leaf. That locks the leg. Pull the bolt down before closing the gate.</p>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, a, text = '') => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}>${text}</${tag}>`;
+const WOOD = '#c79a5b', PINE = '#fff', HINGE = '#c0392b', PAD = '#2980b9';
+// A view maps inches to pixels: u to the right, v up.
+const view = (u0, v1, k) => {
+  const X = u => (u - u0) * k, Y = v => (v1 - v) * k;
+  return {
+    X, Y,
+    poly: (pts, fill, extra = {}) => el('polygon', { points: pts.map(([u, v]) => `${X(u)},${Y(v)}`).join(' '), fill, stroke: '#555', ...extra }),
+    rect(u, v, w, h, fill, extra) { return this.poly([[u, v], [u + w, v], [u + w, v + h], [u, v + h]], fill, extra); },
+    dot: (u, v, r, fill) => el('circle', { cx: X(u), cy: Y(v), r: r * k, fill }),
+    text: (u, v, s, anchor = 'start') => el('text', { x: X(u), y: Y(v), 'font-size': 13, 'text-anchor': anchor, fill: '#222' }, s),
+  };
+};
+const frac = n => { const s = Math.round(n * 16); if (!s) return '0'; let d = 16, t = Math.abs(s); while (!(t % 2) && d > 1) { t /= 2; d /= 2; } return (s < 0 ? '-' : '') + (d === 1 ? t : t + '/' + d) + '"'; };
+
+// Heights are from the floor; x is from the middle of the table. Numbers match cut_plans.html.
+function joint() {
+  const a = (90 - $('leaf').value) * Math.PI / 180, p = +$('pin').value, r = p / 2;
+  const v = view(3, 30.5, 90), px = 6, py = 29.25 - r;
+  // Rotate a point of the raised leaf about the pin.
+  const turn = ([x, y]) => [px + (x - px) * Math.cos(a) + (y - py) * Math.sin(a), py - (x - px) * Math.sin(a) + (y - py) * Math.cos(a)];
+  const flap = pts => v.poly(pts, HINGE, { stroke: 'none' });
+  $('joint').innerHTML =
+    v.rect(3, 29.25, 3, 0.75, WOOD) +
+    v.rect(4.25, 26.5, 0.75, 2.75, PINE) +
+    v.rect(5, 26.5, 0.75, 2.5, PINE) +
+    v.poly([[6, 29.25], [9, 29.25], [9, 30], [6, 30]].map(turn), WOOD) +
+    flap([[5.13, 29.19], [6, 29.19], [6, 29.25], [5.13, 29.25]]) +
+    flap([[6, 29.19], [6.87, 29.19], [6.87, 29.25], [6, 29.25]].map(turn)) +
+    v.dot(px, py, r, HINGE) +
+    v.text(3.2, 29.55, 'centre top') + v.text(4.625, 26.7, 'apron', 'middle') + v.text(5.375, 27.6, 'gate', 'middle') +
+    v.text(6.35, 28.75, 'pin hangs below the joint') +
+    (a < 0.3 ? v.text(7.6, 29.55, 'leaf') : '');
+  const gap = 0.25 - p;
+  $('pinOut').textContent = frac(p);
+  $('verdict').innerHTML =
+    (gap > 0 ? `The gate rails pass under the pin (${frac(gap)} to spare). The leg with its spacer misses the end hinges, which sit 7" in from the ends of the leaf.`
+              : `<b>The gate would hit the pin: cut the gate stiles ${frac(0.0625 - gap)} shorter and make the spacer that much thicker.</b>`);
+}
+
+function gate() {
+  const a = $('gate').value * Math.PI / 180;
+  // Plan view: u = x from the table's middle, v = along the table length.
+  const v = view(-2, 8, 22);
+  // d runs along the gate from the hinge end, n across its thickness from the face against the cabinet.
+  const at = (d, n) => [5 + d * Math.sin(a) + n * Math.cos(a), 2 - d * Math.cos(a) + n * Math.sin(a)];
+  const gatePart = (w, d0, d1, fill) => w.poly([at(d0, 0), at(d1, 0), at(d1, 0.75), at(d0, 0.75)], fill);
+  const part = (d0, d1, fill) => gatePart(v, d0, d1, fill);
+  const c = view(3.5, 4, 90), red = { stroke: 'none' };
+  $('corner').innerHTML =
+    c.rect(4.25, -1, 0.75, 6, PINE) +
+    gatePart(c, 0, 2.5, PINE) + gatePart(c, 2.5, 16.5, '#e4e0d8') +
+    c.rect(4.93, 0.25, 0.07, 1.75, HINGE, red) +
+    c.poly([at(0, 0), at(1.75, 0), at(1.75, -0.07), at(0, -0.07)], HINGE, red) +
+    c.dot(5, 2, 0.17, HINGE) +
+    c.text(4.3, 1.95, 'pin', 'end') + c.text(4.3, 3.5, 'cabinet face', 'end') + c.text(...at(1.4, 1.05), 'gate');
+  $('plan').innerHTML =
+    v.rect(6, -17.4, 21, 24, 'none', { 'stroke-dasharray': '6 4', stroke: WOOD, 'stroke-width': 2 }) +
+    v.rect(4.25, -16, 0.75, 22, PINE) +
+    [0, -13].map(z => v.rect(5.75, z - 1, 0.5, 2, HINGE, { stroke: 'none' })).join('') +
+    v.rect(21.5, 2.75, 3.5, 0.5, PAD) +
+    part(0, 2.5, PINE) + part(2.5, 16.5, '#e4e0d8') + part(16.5, 20, PAD) +
+    v.dot(5, 2, 0.3, HINGE) +
+    v.text(6.6, -13.3, 'leaf hinges, above the gate') +
+    v.text(3.9, -6, 'cabinet face', 'end') + v.text(5.5, 3.2, 'hinge') + v.text(23.25, 4, 'stop', 'middle') +
+    v.text(15, 5.3, 'outline of the raised leaf', 'middle') + v.text(...at(18.25, -1.2), 'leg + spacer', 'middle');
+
+  // Section through the leg: u = along the table length, v = height.
+  const s = view(0, 30.4, 90), z = 2 - 18.25 * Math.cos(a) + 0.375 * Math.sin(a); // z = middle of the gate leg
+  // Locking bolt: down while the gate swings, pushed up into the leaf's hole once home.
+  const home = $('gate').value === '90', top = home ? 29.6 : 28.95;
+  $('pad').innerHTML =
+    s.rect(0, 29.25, 6, 0.75, WOOD) +
+    s.rect(2.18, 29.25, 0.39, 0.4, '#f4f2ee') +
+    s.rect(2.75, 28.75, 0.5, 0.5, PAD) +
+    s.rect(z - 0.375, 27.5, 0.75, 1.5, PINE) +
+    s.rect(z - 0.375, 29, 0.75, 0.25, PAD) +
+    s.rect(z - 0.15, top - 2, 0.3, 2, '#555a60') +
+    s.rect(z - 0.35, 27.6, 0.7, 1.2, '#888e96') +
+    s.text(0.2, 29.55, 'leaf') + s.text(3.35, 28.9, 'stop') +
+    (home ? s.text(1.9, 28.1, 'locking bolt', 'end') + s.text(1.9, 28.9, 'spacer', 'end') : '') +
+    (z > 0.5 ? s.text(z, 27.75, 'gate leg', 'middle') : s.text(0.2, 27.75, '← gate leg on its way'));
+}
+
+$('leaf').oninput = $('pin').oninput = joint;
+$('gate').oninput = gate;
+joint(); gate();
+</script>
+</body>
+</html>

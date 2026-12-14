@@ -28,7 +28,7 @@
 </head>
 <body>
 <h1>Combo: square table + gateleg extension</h1>
-<div class="sub">40" &times; 40" square alone, 78" with one leaf, 104" fully open; 30" high. Dimensions from README.md and combo_plan.md. Drag to rotate, scroll to zoom.</div>
+<div class="sub">40" &times; 40" square alone, 78" with one leaf, 104" fully open; 30" high. Dimensions from README.md and combo_plan.md. Drag to rotate, scroll to zoom. <a href="hinges.html" style="color:inherit">Hinge close-up</a></div>
 
 <div id="view"></div>
 <div class="controls">
@@ -37,15 +37,17 @@
   <button data-pose="1,1">Fully open (8)</button>
   <label>Corner radius <input type="range" id="radius" min="0" max="6" step="0.5" value="2"> <output id="radiusOut">2"</output></label>
   <label><input type="checkbox" id="taper" checked> Tapered legs</label>
-  <label><input type="checkbox" id="lower" checked> Lower shelf (off: centre cross rail)</label>
-  <label><input type="checkbox" id="chairsOn" checked> Chairs</label>
+  <label><input type="checkbox" id="chairsOn"> Chairs</label>
+  <label><input type="checkbox" id="dimsOn" checked> Measurements</label>
+  <label><input type="checkbox" id="shelfOn"> Shelf (option, not in cut plan)</label>
+  <label><input type="checkbox" id="xray"> See-through tops (hinges are red)</label>
   <label><input type="checkbox" id="join" checked> Join when the right leaf is up</label>
   <label>Left side <input type="range" id="left" min="0" max="1" step="0.01" value="1"></label>
   <label>Right side <input type="range" id="right" min="0" max="1" step="0.01" value="1"></label>
 </div>
 
 <h2>Cut plans</h2>
-<div class="note">Kerf 1/8". Stock length runs vertically in every drawing. Oak parts get a stain and semi-gloss clear coat; birch parts are painted white. Buy the oak and birch in the same actual thickness. Grain runs along the open table. Round the leaf-end and square-top corners after cutting (2" radius in the plans). Red solid = crosscut, red dashed = rip, grey = crosscut within a strip.</div>
+<div class="note">Kerf 1/8". Stock length runs vertically in every drawing. Oak parts get a stain and semi-gloss clear coat; poplar parts are primed and painted white. Poplar boards are used at full width, so they only need crosscuts; buy 2 spare 1x3 and 1 spare 1x4. Grain runs along the open table. Round the leaf-end and square-top corners after cutting (2" radius in the plans). Red solid = crosscut, red dashed = rip, grey = crosscut within a strip.</div>
 <div id="plans"></div>
 
 <script>
@@ -55,21 +57,19 @@ const SCALE = 5.5, KERF = 0.125;
 const PARTS = {
   leaf: { n:'Leaf',            wid:40,     len:26,     qty:2,  c:'#2980b9' },
   top:  { n:'Centre top',      wid:40,     len:12,     qty:1,  c:'#3498db' },
-  apr:  { n:'Apron',           wid:3,      len:30,     qty:2,  c:'#9b59b6' },
-  leg:  { n:'Cabinet leg',     wid:3,      len:29.25,  qty:4,  c:'#e67e22' },
-  str:  { n:'Stretcher',       wid:3,      len:30,     qty:2,  c:'#d35400' },
-  gls:  { n:'Gate leg stile',  wid:3,      len:29.25,  qty:2,  c:'#2ecc71' },
-  ghs:  { n:'Gate hinge stile',wid:3,      len:28.75,  qty:2,  c:'#27ae60' },
-  rail: { n:'Gate rail',       wid:3,      len:14,     qty:4,  c:'#16a085' },
-  sqt:  { n:'Square top',      wid:40,     len:40,     qty:1,  c:'#f39c12' },
-  sqw:  { n:'Sq leg wide',     wid:3,      len:29.25,  qty:4,  c:'#c0392b' },
-  sqn:  { n:'Sq leg narrow',   wid:2.25,   len:29.25,  qty:4,  c:'#e74c3c' },
-  sqal: { n:'Sq apron long',   wid:3,      len:33.5,   qty:2,  c:'#8e44ad' },
-  sqas: { n:'Sq apron short',  wid:3,      len:32,     qty:2,  c:'#af7ac5' },
-  post: { n:'Hinge post',      wid:3,      len:19.25,  qty:2,  c:'#7f8c8d' },
-  shf:  { n:'Shelf',           wid:8.75,   len:34,     qty:2,  c:'#8e6e53' },
-  lw:   { n:'Shelf side wall', wid:2,      len:34,     qty:4,  c:'#a1887f' },
-  ew:   { n:'Shelf end wall',  wid:2,      len:7.25,   qty:4,  c:'#bcaaa4' }
+  apr:  { n:'Apron',           wid:2.5,    len:29,     qty:2,  c:'#9b59b6' },
+  leg:  { n:'Cabinet leg',     wid:3.5,    len:29.25,  qty:4,  c:'#e67e22' },
+  str:  { n:'Stretcher',       wid:2.5,    len:29,     qty:2,  c:'#d35400' },
+  gls:  { n:'Gate leg stile',  wid:3.5,    len:29,     qty:2,  c:'#2ecc71' },
+  ghs:  { n:'Gate hinge stile', wid:2.5, len:28.5, qty:2, c:'#27ae60' },
+  rail: { n:'Gate rail',       wid:2.5,    len:14,     qty:4,  c:'#16a085' },
+  sqt:  { n:'Square top', wid:40, len:40, qty:1, c:'#f39c12' },
+  sqw:  { n:'Sq leg wide',     wid:3.5,    len:29.25,  qty:4,  c:'#c0392b' },
+  sqn:  { n:'Sq leg narrow',   wid:2.5,    len:29.25,  qty:4,  c:'#e74c3c' },
+  sqal: { n:'Sq apron long', wid:2.5, len:33.5, qty:2, c:'#8e44ad' },
+  sqas: { n:'Sq apron short', wid:2.5, len:32, qty:2, c:'#af7ac5' },
+  post: { n:'Hinge post', wid:2.5, len:20, qty:2, c:'#7f8c8d' },
+  xr:   { n:'Cross rail', wid:2.5, len:8.5, qty:3, c:'#607d8b' }
 };
 
 const col = (...p) => ({ p });
@@ -84,16 +84,16 @@ const SHEETS = [
   ]},
   { name: '3/4" oak 4x4: square top', w: 48, h: 48, rows: [
     row(col('sqt'))
-  ]},
-  { name: '3/4" birch 4x8: white parts', w: 48, h: 96, rows: [
-    row(...rep(4, () => col('leg')), ...rep(2, () => col('gls')), ...rep(2, () => col('ghs')),
-        ...rep(2, () => col('str')), ...rep(2, () => col('rail','rail')),
-        ...rep(2, () => col('post')), col('ew','ew','ew','ew')),
-    row(col('apr'), col('apr'), ...rep(4, () => col('sqw')), ...rep(4, () => col('sqn'))),
-    row(col('sqal'), col('sqal'), col('sqas'), col('sqas'),
-        ...rep(2, () => col('shf')), ...rep(4, () => col('lw')))
   ]}
 ];
+
+// Poplar boards, one piece per row (crosscuts only).
+const boards = (size, w, list) => list.map((pieces, i) => (
+  { name: `${size} #${i + 1}`, w, h: 96, board: true, rows: pieces.split(' ').map(k => row(col(k))) }));
+SHEETS.push(...boards('1x3', 2.5, [
+  'sqal sqas sqn', 'sqal sqas sqn', 'apr apr ghs xr', 'str str ghs xr',
+  'sqn sqn post rail', 'post rail rail rail xr'
+]), ...boards('1x4', 3.5, ['sqw sqw sqw', 'sqw leg leg', 'leg leg gls', 'gls']));
 
 // --- geometry -------------------------------------------------------------
 const colW = c => Math.max(...c.p.map(k => PARTS[k].wid));
@@ -159,7 +159,7 @@ const total = Object.values(PARTS).reduce((s, p) => s + p.qty, 0);
 document.getElementById('plans').innerHTML =
   `<div class="check${errs.length ? ' fail' : ''}">${errs.length ? '&#10007; ' + errs.join('; ')
     : `&#10003; all ${total} pieces placed and within their stock, 1/8" kerf.`}</div>` +
-  `<div class="layout">${SHEETS.map(s => `<div><h2>${s.name} (${s.w}" &times; ${s.h}")</h2>${drawSheet(s)}</div>`).join('')}</div>` +
+  `<div class="layout">${SHEETS.map(s => `<div><h2>${s.name}${s.board ? '' : ` (${s.w}" &times; ${s.h}")`}</h2>${drawSheet(s)}</div>`).join('')}</div>` +
   `<h2>Cut list</h2><table><tr><th>Part</th><th>Size (length &times; width)</th><th>Qty</th></tr>` +
   Object.values(PARTS).map(p => `<tr><td>${p.n}</td><td>${fr(p.len)} &times; ${fr(p.wid)}</td><td>${p.qty}</td></tr>`).join('') +
   `</table>`;
@@ -226,6 +226,8 @@ const room = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),
 const oak = new THREE.MeshStandardMaterial({ map: oakTexture(), roughness: 0.32, envMap: room, envMapIntensity: 0.55 });
 const white = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x999999 });
 const edge = new THREE.LineBasicMaterial({ color: 0x8a817a });
+const hinge = new THREE.MeshBasicMaterial({ color: 0xe0301f }); // unlit, so it stays bright underneath
+const metal = mat(0x555a60);
 
 function box(parent, w, h, d, x, y, z, m = white) {
   return solid(parent, new THREE.BoxGeometry(w, h, d), x, y, z, m);
@@ -260,11 +262,11 @@ function solid(parent, g, x, y, z, m) {
   return mesh;
 }
 // Leg preview: a 3/4" strip whose width runs along `axis` from the straight edge `f` toward `dir`.
-// Tapers from width w at 26 1/4" high to wb at the floor. Both versions are built; the checkbox picks one.
+// Tapers from width w at 26 3/4" high to wb at the floor. Both versions are built; the checkbox picks one.
 const legs = [];
-function leg(parent, axis, f, dir, w, wb, c) {
+function leg(parent, axis, f, dir, w, wb, c, top = 29.25) {
   for (const tapered of [false, true]) {
-    const shape = new THREE.Shape([[0, 0], [tapered ? wb : w, 0], [w, 26.25], [w, 29.25], [0, 29.25]]
+    const shape = new THREE.Shape([[0, 0], [tapered ? wb : w, 0], [w, 26.75], [w, top], [0, top]]
       .map(([u, y]) => new THREE.Vector2(f + dir * u, y)));
     const g = new THREE.ExtrudeGeometry(shape, { depth: 0.75, bevelEnabled: false });
     g.translate(0, 0, -0.375);
@@ -280,49 +282,65 @@ function group(x, y, z) {
   return g;
 }
 
-// Cabinet: 10 1/4 x 36, under a 12 x 40 centre top.
+// Cabinet: 10 x 36, under a 12 x 40 centre top.
 slab(scene, 12, 40, 0, 29.625, 0, []);
 for (const s of [-1, 1]) {
-  const x = s * 4.75;
-  for (const e of [-1, 1]) leg(scene, 'z', e * 15, e, 3, 1.75, x); // taper the outer edge: stretcher joint stays square
-  box(scene, 0.75, 3, 30, x, 27.75, 0);
-  box(scene, 0.75, 3, 30, x, 5.5, 0);
-  box(scene, 0.75, 19.25, 3, x, 16.625, s * 0.5); // post behind the gate hinge
+  const x = s * 4.625;
+  for (const e of [-1, 1]) leg(scene, 'z', e * 14.5, e, 3.5, 2, x); // taper the outer edge: stretcher joint stays square
+  box(scene, 0.75, 2.5, 29, x, 28, 0);
+  box(scene, 0.75, 2.5, 29, x, 5.5, 0);
+  box(scene, 0.75, 20, 2.5, x, 16.75, s * 1.25); // post behind the gate hinge
 }
-// Two shelves with 2" walls. 34" long so they stay inside the tapered legs.
-const lower = new THREE.Group(), rail = new THREE.Group();
-scene.add(lower, rail);
-box(rail, 8.75, 3, 0.75, 0, 5.5, 0); // replaces the lower shelf, between the stretchers under the hinge posts
-for (const y of [6.25, 17.25]) {
-  const p = y < 10 ? lower : scene;
-  box(p, 8.75, 0.75, 34, 0, y + 0.375, 0);
-  for (const s of [-1, 1]) {
-    box(p, 0.75, 2, 34, s * 4, y + 1.75, 0);
-    box(p, 7.25, 2, 0.75, 0, y + 1.75, s * 16.625);
-  }
+// Cross rails: two low ones set in for foot room, one under the top in the middle.
+for (const s of [-1, 1]) {
+  box(scene, 8.5, 2.5, 0.75, 0, 5.5, s * 7.625);
+}
+box(scene, 8.5, 2.5, 0.75, 0, 28, 0);
+// Optional shelf, not in the cut plan: low-ended frame with a 1/4" plywood bottom, 23" clear underneath.
+const shelf = group(0, 0, 0);
+box(shelf, 8.5, 0.25, 34, 0, 23.125, 0);
+for (const s of [-1, 1]) {
+  box(shelf, 0.75, 2.5, 34, s * 3.875, 24.5, 0);
+  box(shelf, 7, 1, 0.75, 0, 23.75, s * 16.625);
 }
 
 // Leaves hinge under the centre top edge; one gate per side, pivot 16" from one cabinet end.
 const sides = [-1, 1].map(s => {
   const leaf = group(s * 6, 29.25, 0);
   slab(leaf, 26, 40, s * 13, 0.375, 0, [[s, -1], [s, 1]]);
-  const g = group(s * 5.5, 0, s * 1.625); // local +x runs along the gate from its pivot
-  box(g, 3, 28.75, 0.75, 1.125, 14.875, 0);          // hinge stile
-  leg(g, 'x', 16.625, 1, 3, 1.75, 0);                 // leg stile, outer edge tapers
-  for (const y of [5.5, 27.75]) box(g, 14, 3, 0.75, 9.625, y, 0);
-  return { s, leaf, g };
+  const g = group(s * 5, 0, s * 2); // origin is the hinge pin: local +x runs along the gate, +z across its thickness
+  box(g, 2.5, 28.5, 0.75, 1.25, 14.75, 0.375);          // hinge stile
+  leg(g, 'x', 16.5, 1, 3.5, 2, 0.375, 29);                 // leg stile, outer edge tapers
+  for (const y of [5.5, 27.75]) box(g, 14, 2.5, 0.75, 9.5, y, 0.375);
+  box(g, 3.5, 0.25, 0.75, 18.25, 29.125, 0.375);          // spacer: brings the leg up to the leaf
+  box(leaf, 3, 0.5, 0.5, s * 17.25, -0.25, s * 3);        // stop for the open leg
+  // Hinges, in red. Leaf: three butt hinges under the joint. Gate: two door hinges at the pin corner.
+  for (const z of [-13, 0, 13]) {
+    box(scene, 0.7, 0.08, 2, s * 5.65, 29.21, z, hinge);
+    box(leaf, 0.7, 0.08, 2, s * 0.35, -0.04, z, hinge);
+    solid(scene, new THREE.CylinderGeometry(0.12, 0.12, 2).rotateX(Math.PI / 2), s * 6, 29.15, z, hinge);
+  }
+  for (const y of [7, 26.5]) {
+    box(scene, 0.1, 3, 1.5, s * 5, y, s * 1.25, hinge); // flap on the cabinet face
+    box(g, 1.5, 3, 0.1, 0.75, y, 0, hinge);              // flap on the gate
+    solid(scene, new THREE.CylinderGeometry(0.2, 0.2, 3), s * 5, y, s * 2, hinge);
+  }
+  // Locking bolt on the leg's outer edge; the rod goes up into the leaf when the gate is fully open.
+  box(g, 0.25, 2, 0.7, 20.125, 27.9, 0.375, metal);
+  const rod = solid(g, new THREE.CylinderGeometry(0.15, 0.15, 2), 20.2, 27.95, 0.375, metal);
+  return { s, leaf, g, rod };
 });
 
 // Square table: 40 x 40 top, 35 x 35 frame, L legs with the aprons behind their flanges.
 const square = group(0, 0, 0);
 slab(square, 40, 40, 0, 29.625, 0, [[-1, -1], [1, -1], [1, 1], [-1, 1]]);
 for (const x of [-1, 1]) for (const z of [-1, 1]) {
-  leg(square, 'x', x * 17.5, -x, 3, 1.75, z * 17.125);   // inside faces taper
-  leg(square, 'z', z * 16.75, -z, 2.25, 1, x * 17.125);
+  leg(square, 'x', x * 17.5, -x, 3.5, 2, z * 17.125);   // inside faces taper
+  leg(square, 'z', z * 16.75, -z, 2.5, 1.25, x * 17.125);
 }
 for (const e of [-1, 1]) {
-  box(square, 33.5, 3, 0.75, 0, 27.75, e * 16.375);
-  box(square, 0.75, 3, 32, e * 16.375, 27.75, 0);
+  box(square, 33.5, 2.5, 0.75, 0, 28, e * 16.375);
+  box(square, 0.75, 2.5, 32, e * 16.375, 28, 0);
 }
 
 // Chairs, for scale only (no cut plan): 17 x 17 seat at 18", back to 36". Local -z faces the table.
@@ -355,13 +373,77 @@ function seatChairs(up, joined, sx) {
   });
 }
 
+// Dimension lines, drawn over the model. Rebuilt on every pose.
+const dims = group(0, 0, 0);
+const dimLine = new THREE.LineBasicMaterial({ color: 0xc8321a, depthTest: false });
+const labels = new Map();
+function label(text) {
+  if (!labels.has(text)) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 96;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, 256, 96);
+    g.fillStyle = '#c8321a';
+    g.font = 'bold 60px sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(text, 128, 50);
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    labels.set(text, new THREE.SpriteMaterial({ map, depthTest: false }));
+  }
+  return new THREE.Sprite(labels.get(text));
+}
+// A line from a to b with end ticks along `tick`, labelled at its middle, moved by `off`.
+function dim(a, b, tick, text, off = [0, 0, 0], size = 10) {
+  const [p, q, t] = [a, b, tick].map(v => new THREE.Vector3(...v));
+  const points = [p, q];
+  for (const end of [p, q]) points.push(end.clone().add(t), end.clone().sub(t));
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points), dimLine);
+  const tag = label(text);
+  tag.position.copy(p).add(q).multiplyScalar(0.5).add(new THREE.Vector3(...off));
+  tag.scale.set(size, size * 0.375, 1);
+  lines.renderOrder = 1;
+  tag.renderOrder = 2;
+  dims.add(lines, tag);
+}
+function measure(up, joined, sx) {
+  for (const o of dims.children) if (o.isLineSegments) o.geometry.dispose();
+  dims.clear();
+  if (!dimsOn.checked) return;
+  // Gateleg top from x0 to x1; folded, the hanging leaves add 3/4" each.
+  const folded = !up[0] && !up[1];
+  const x0 = up[0] ? -32 : folded ? -6.75 : -6, x1 = up[1] ? 32 : folded ? 6.75 : 6;
+  const length = (from, to) => dim([from, 30, 24], [to, 30, 24], [0, 0, 1.5], fr(to - from) + '"');
+  if (joined) length(x0, sx + 20);
+  else {
+    length(x0, x1);
+    length(sx - 20, sx + 20);
+  }
+  dim([-5, 1, 21], [5, 1, 21], [0, 1, 0], '10"', [0, 2.5, 0], 7); // cabinet width
+  // Gate details, on one open gate. The leg stile's outer edge is 25 1/8" from the centre line.
+  const i = up.indexOf(true);
+  if (i >= 0) {
+    const s = i ? 1 : -1, z = s * 2.375;
+    dim([s * 25, 27, z], [s * 32, 27, z], [0, 1, 0], '7"', [0, -3, 0], 7);    // leaf beyond the leg
+    dim([s * 7.5, 18, z], [s * 21.5, 18, z], [0, 1, 0], '14"', [0, 0, 0], 7);     // between the stiles
+    dim([s * 19, 0, z], [s * 19, 4.25, z], [1, 0, 0], '4 1/4"', [-s * 4.5, 0, 0], 7); // floor to lower rail
+  }
+  const end = sx + 24; // width and height sit just past the right-hand end
+  dim([end, 30, -20], [end, 30, 20], [1.5, 0, 0], '40"');
+  dim([end, 0, -24], [end, 30, -24], [1.5, 0, 0], '30"');
+}
+
 // Each side slider: first half lifts the leaf, second half swings the gates out under it.
 // (The gates can't swing while the leaf hangs in front of them.)
 const inputs = ['left', 'right'].map(id => document.getElementById(id));
 const join = document.getElementById('join');
 const taper = document.getElementById('taper');
-const lowerBox = document.getElementById('lower');
 const chairsOn = document.getElementById('chairsOn');
+const dimsOn = document.getElementById('dimsOn');
+const shelfOn = document.getElementById('shelfOn');
+const xray = document.getElementById('xray');
 const radius = document.getElementById('radius');
 radius.addEventListener('input', () => {
   document.getElementById('radiusOut').textContent = radius.value + '"';
@@ -375,22 +457,24 @@ radius.addEventListener('input', () => {
   pose();
 });
 function pose() {
-  sides.forEach(({ s, leaf, g }, i) => {
+  sides.forEach(({ s, leaf, g, rod }, i) => {
     const t = +inputs[i].value;
     leaf.rotation.z = -s * (1 - Math.min(1, t * 2)) * Math.PI / 2;
     const a = Math.max(0, t * 2 - 1) * Math.PI / 2;
+    rod.position.y = t === 1 ? 28.6 : 27.95;
     g.rotation.y = Math.atan2(s * Math.cos(a), s * Math.sin(a));
   });
   // Joined: square's edge meets the right leaf end (x = 32). Otherwise it stands apart.
   const up = inputs.map(el => +el.value === 1), joined = join.checked && up[1];
   square.position.x = joined ? 52 : 76;
+  shelf.visible = shelfOn.checked;
+  Object.assign(oak, { transparent: xray.checked, opacity: xray.checked ? 0.25 : 1, depthWrite: !xray.checked, needsUpdate: true });
   seatChairs(up, joined, square.position.x);
+  measure(up, joined, square.position.x);
   for (const { mesh, tapered } of legs) mesh.visible = tapered === taper.checked;
-  lower.visible = lowerBox.checked;
-  rail.visible = !lowerBox.checked;
   renderer.render(scene, camera);
 }
-[...inputs, join, taper, lowerBox, chairsOn].forEach(el => el.addEventListener('input', pose));
+[...inputs, join, taper, chairsOn, dimsOn, shelfOn, xray].forEach(el => el.addEventListener('input', pose));
 document.querySelectorAll('[data-pose]').forEach(b => b.onclick = () => {
   b.dataset.pose.split(',').forEach((v, i) => inputs[i].value = v);
   pose();
