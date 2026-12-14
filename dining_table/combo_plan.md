@@ -20,8 +20,8 @@ Check the room first: at full length you want about 3' around it for chairs, rou
 
 - Top 40" × 40" oak veneer ply, overhanging the 35" frame 2 1/2" all round.
 - **Round corners**, 2" radius: all four on the square top and the two outer corners of each gateleg leaf. Cut square first, then round.
-- **Legs:** L-shaped, a 1×4 and a 1×3 glued into a 3 1/2" × 3 1/4" corner. No ripping.
-- **Aprons:** 2 1/2" tall, set behind the leg flanges, glued and screwed face to face. Knee clearance is 26 3/4".
+- **Legs:** L-shaped, a 1×4 and a 1×3 glued and clamped into a 3 1/2" × 3 1/4" corner, no fasteners. No ripping.
+- **Aprons:** 2 1/2" tall, set behind the leg flanges and glued face to face, with two 1 1/4" screws from inside at each joint. Knee clearance is 26 3/4".
 - Screw the top on through pocket holes in the aprons.
 - **Taper** the two inside faces of each leg below the aprons, to a 2" × 2" foot (1×4 face from 3 1/2" to 2", 1×3 face from 2 1/2" to 1 1/4").
 

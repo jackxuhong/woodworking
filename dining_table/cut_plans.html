@@ -376,15 +376,15 @@ function label(text) {
   }
   return new THREE.Sprite(labels.get(text));
 }
-// A line from a to b with end ticks along `tick`, labelled at its middle.
-function dim(a, b, tick, text) {
+// A line from a to b with end ticks along `tick`, labelled at its middle, moved by `off`.
+function dim(a, b, tick, text, off = [0, 0, 0], size = 10) {
   const [p, q, t] = [a, b, tick].map(v => new THREE.Vector3(...v));
   const points = [p, q];
   for (const end of [p, q]) points.push(end.clone().add(t), end.clone().sub(t));
   const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points), dimLine);
   const tag = label(text);
-  tag.position.copy(p).add(q).multiplyScalar(0.5);
-  tag.scale.set(10, 3.75, 1);
+  tag.position.copy(p).add(q).multiplyScalar(0.5).add(new THREE.Vector3(...off));
+  tag.scale.set(size, size * 0.375, 1);
   lines.renderOrder = 1;
   tag.renderOrder = 2;
   dims.add(lines, tag);
@@ -401,6 +401,15 @@ function measure(up, joined, sx) {
   else {
     length(x0, x1);
     length(sx - 20, sx + 20);
+  }
+  dim([-5.125, 1, 21], [5.125, 1, 21], [0, 1, 0], '10 1/4"', [0, 2.5, 0], 7); // cabinet width
+  // Gate details, on one open gate. The leg stile's outer edge is 25 1/8" from the centre line.
+  const i = up.indexOf(true);
+  if (i >= 0) {
+    const s = i ? 1 : -1, z = s * 1.625;
+    dim([s * 25.125, 27, z], [s * 32, 27, z], [0, 1, 0], '6 7/8"', [0, -3, 0], 7);    // leaf beyond the leg
+    dim([s * 7.625, 18, z], [s * 21.625, 18, z], [0, 1, 0], '14"', [0, 0, 0], 7);     // between the stiles
+    dim([s * 19, 0, z], [s * 19, 4.25, z], [1, 0, 0], '4 1/4"', [-s * 4.5, 0, 0], 7); // floor to lower rail
   }
   const end = sx + 24; // width and height sit just past the right-hand end
   dim([end, 30, -20], [end, 30, 20], [1.5, 0, 0], '40"');

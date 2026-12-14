@@ -18,7 +18,7 @@ Seats 6 open (snug), 2–4 with one leaf.
 - Centre top 12" × 40", leaves 26" × 40" each.
 - Outer leaf corners rounded to a 2" radius after cutting.
 - Centre cabinet 36" long × 10 1/4" wide, so each folded gate (3/4") sits under the centre top, inside the hanging leaf.
-- Gates are 20" long. The gate leg lands about 70% of the way out, leaving ~8" of leaf beyond it.
+- Gates are 20" long. The gate leg lands about 70% of the way out, leaving ~7" of leaf beyond it.
 - Hanging leaves clear the floor by about 3".
 
 ## Materials
@@ -28,7 +28,7 @@ Seats 6 open (snug), 2–4 with one leaf.
 | 1 sheet 4×8 × 3/4" **oak veneer** ply | centre top and leaves: dark stain, semi-gloss clear coat |
 | Poplar boards, 8 ft: 1×3 (3/4" × 2 1/2") and 1×4 (3/4" × 3 1/2") | everything painted white: cabinet and gates |
 
-Hardware: 6 drop-leaf hinges, 2 continuous hinges (~28") for the gates, oak edge banding (about 50 ft, tops only), pocket screws.
+Hardware: 6 drop-leaf hinges, 2 continuous hinges (~28") for the gates, oak edge banding (about 50 ft, tops only), 3/8" × 2" fluted dowels (about 60), pocket screws for the centre top.
 
 ## 3/4" parts
 
@@ -61,10 +61,10 @@ Legs taper below 26 3/4" from 3 1/2" wide to 2" at the floor: the outer edge on 
 
 ## Construction
 
-1. **Cabinet sides.** Join each apron between two legs, with the stretcher between the legs near the floor and the hinge post between stretcher and apron, behind where the gate hinge goes. Glue and pocket screws, pocket holes on the inside face.
-2. **Cabinet.** Join the two sides with the three cross rails: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
+1. **Cabinet sides.** Join each apron between two legs, with the stretcher between the legs near the floor and the hinge post between stretcher and apron, behind where the gate hinge goes. Every joint is glue and two 3/8" dowels, about 1" into each piece (a self-centering doweling jig keeps the faces flush). Dry-fit, then clamp until set.
+2. **Cabinet.** Join the two sides with the three cross rails, two dowels in each end: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
 3. **Centre top.** Glue it on and screw up into it through the aprons, and through pocket holes on the inside face at the top of each leg. This joint holds the leg tops square, so don't skip it. It overhangs 2" at each end and 7/8" at each side.
-4. **Gates.** Two stiles and two rails each. Hinge to opposite cabinet faces (screwing into apron, post and stretcher), pivot 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile is 1/2" short so it doesn't drag.
+4. **Gates.** Two stiles and two rails each, two dowels at every corner. These joints carry the leaves, so clamp them flat and square. Hinge to opposite cabinet faces (screwing into apron, post and stretcher), pivot 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile is 1/2" short so it doesn't drag.
 5. **Leaves.** Three drop-leaf hinges each. Add a stop block under each leaf where the open gate should land.
 
 ## Option: shelf or slide-out tray
@@ -78,7 +78,7 @@ Two shorter gates on each side, hinged at the two ends of the cabinet and foldin
 | | One gate per leaf | Two gates per leaf |
 |---|---|---|
 | Gate length | 20" | 17 3/4" |
-| Leaf beyond the leg | ~8" | ~10 1/2" |
+| Leaf beyond the leg | ~7" | ~9" |
 | Leg in from the leaf's side edge | ~20" (mid-leaf) | ~2 1/2" (at the corner) |
 | Gates / continuous hinges | 2 / 2 | 4 / 4 |
 
