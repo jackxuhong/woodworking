@@ -47,8 +47,8 @@ Tops are **oak veneer ply** with a dark stain and semi-gloss clear coat. Everyth
 |---|---|
 | Oak, 4×8 | leaf, centre top, leaf |
 | Oak, 4×4 | square top |
-| Poplar 1×3, 8 ft | 8 boards (buy 10): white parts for both tables |
-| Poplar 1×4, 8 ft | 2 boards (buy 3): square leg faces |
+| Poplar 1×3, 8 ft | 6 boards (buy 8): white parts for both tables |
+| Poplar 1×4, 8 ft | 4 boards (buy 5): all the tapered legs of both tables |
 
 ## Trade-offs
 

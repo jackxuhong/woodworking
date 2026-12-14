@@ -38,16 +38,16 @@ Sizes are width × length. Poplar parts use the full board width, so they only n
 |---|---|---|---|
 | Leaf | 2 | 40 × 26 | oak ply |
 | Centre top | 1 | 40 × 12 | oak ply |
-| Apron (cabinet side) | 2 | 2 1/2 × 31 | 1×3 |
-| Cabinet leg | 4 | 2 1/2 × 29 1/4 | 1×3 |
-| Lower stretcher | 2 | 2 1/2 × 31 | 1×3 |
+| Apron (cabinet side) | 2 | 2 1/2 × 29 | 1×3 |
+| Cabinet leg | 4 | 3 1/2 × 29 1/4 | 1×4 |
+| Lower stretcher | 2 | 2 1/2 × 29 | 1×3 |
 | Hinge post | 2 | 2 1/2 × 20 | 1×3 |
-| Gate leg stile | 2 | 2 1/2 × 29 1/4 | 1×3 |
+| Gate leg stile | 2 | 3 1/2 × 29 1/4 | 1×4 |
 | Gate hinge stile | 2 | 2 1/2 × 28 3/4 | 1×3 |
-| Gate rail | 4 | 2 1/2 × 15 | 1×3 |
-| Cross rail | 4 | 2 1/2 × 8 3/4 | 1×3 |
+| Gate rail | 4 | 2 1/2 × 14 | 1×3 |
+| Cross rail | 3 | 2 1/2 × 8 3/4 | 1×3 |
 
-Legs taper below 26 3/4" from 2 1/2" wide to 1 3/4" at the floor: the outer edge on the cabinet and gate legs.
+Legs taper below 26 3/4" from 3 1/2" wide to 2" at the floor: the outer edge on the cabinet and gate legs.
 
 ## Stock layout
 
@@ -56,14 +56,14 @@ Legs taper below 26 3/4" from 2 1/2" wide to 1 3/4" at the floor: the outer edge
 | Stock | Cut into |
 |---|---|
 | Oak ply, 4×8 | rip to 40", then leaf, centre top, leaf (grain runs continuously along the open table) |
-| Poplar 1×3, 8 ft | 8 boards for both tables; buy 10 to allow for bad ends and twist |
-| Poplar 1×4, 8 ft | 2 boards for both tables; buy 3 |
+| Poplar 1×3, 8 ft | 6 boards for both tables; buy 8 to allow for bad ends and twist |
+| Poplar 1×4, 8 ft | 4 boards for both tables; buy 5 |
 
 ## Construction
 
 1. **Cabinet sides.** Join each apron between two legs, with the stretcher between the legs near the floor and the hinge post between stretcher and apron, behind where the gate hinge goes. Glue and pocket screws, pocket holes on the inside face.
-2. **Cabinet.** Join the two sides with the four cross rails: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and two between the aprons at their ends. These and the centre top are what hold the two sides together.
-3. **Centre top.** Screw up into it through the aprons. It overhangs 2" at each end and 7/8" at each side.
+2. **Cabinet.** Join the two sides with the three cross rails: two low ones between the stretchers, their outer faces 8" either side of the middle (12" in from the table edge), and one between the aprons at the middle. The ends stay open under the top for slide-out trays.
+3. **Centre top.** Glue it on and screw up into it through the aprons, and through pocket holes on the inside face at the top of each leg. This joint holds the leg tops square, so don't skip it. It overhangs 2" at each end and 7/8" at each side.
 4. **Gates.** Two stiles and two rails each. Hinge to opposite cabinet faces (screwing into apron, post and stretcher), pivot 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile is 1/2" short so it doesn't drag.
 5. **Leaves.** Three drop-leaf hinges each. Add a stop block under each leaf where the open gate should land.
 
@@ -88,11 +88,11 @@ The legs stop 10 1/2" short of the ends because two gates have to fold end to en
 
 | Part (3/4") | Qty | Size |
 |---|---|---|
-| Gate leg stile | 4 | 2 1/2 × 29 1/4 |
+| Gate leg stile | 4 | 3 1/2 × 29 1/4 |
 | Gate hinge stile | 4 | 2 1/2 × 28 3/4 |
-| Gate rail | 8 | 2 1/2 × 12 3/4 |
+| Gate rail | 8 | 2 1/2 × 11 3/4 |
 
-**Stock:** about two more 1×3 boards.
+**Stock:** about one more 1×3 board.
 
 With six legs on the floor, fit adjustable feet to the gate legs so it doesn't rock.
 

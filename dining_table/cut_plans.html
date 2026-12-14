@@ -56,19 +56,19 @@ const SCALE = 5.5, KERF = 0.125;
 const PARTS = {
   leaf: { n:'Leaf',            wid:40,     len:26,     qty:2,  c:'#2980b9' },
   top:  { n:'Centre top',      wid:40,     len:12,     qty:1,  c:'#3498db' },
-  apr:  { n:'Apron', wid:2.5, len:31, qty:2, c:'#9b59b6' },
-  leg:  { n:'Cabinet leg', wid:2.5, len:29.25, qty:4, c:'#e67e22' },
-  str:  { n:'Stretcher', wid:2.5, len:31, qty:2, c:'#d35400' },
-  gls:  { n:'Gate leg stile', wid:2.5, len:29.25, qty:2, c:'#2ecc71' },
+  apr:  { n:'Apron',           wid:2.5,    len:29,     qty:2,  c:'#9b59b6' },
+  leg:  { n:'Cabinet leg',     wid:3.5,    len:29.25,  qty:4,  c:'#e67e22' },
+  str:  { n:'Stretcher',       wid:2.5,    len:29,     qty:2,  c:'#d35400' },
+  gls:  { n:'Gate leg stile',  wid:3.5,    len:29.25,  qty:2,  c:'#2ecc71' },
   ghs:  { n:'Gate hinge stile', wid:2.5, len:28.75, qty:2, c:'#27ae60' },
-  rail: { n:'Gate rail', wid:2.5, len:15, qty:4, c:'#16a085' },
+  rail: { n:'Gate rail',       wid:2.5,    len:14,     qty:4,  c:'#16a085' },
   sqt:  { n:'Square top', wid:40, len:40, qty:1, c:'#f39c12' },
-  sqw:  { n:'Sq leg wide', wid:3.5, len:29.25, qty:4, c:'#c0392b' },
-  sqn:  { n:'Sq leg narrow', wid:2.5, len:29.25, qty:4, c:'#e74c3c' },
+  sqw:  { n:'Sq leg wide',     wid:3.5,    len:29.25,  qty:4,  c:'#c0392b' },
+  sqn:  { n:'Sq leg narrow',   wid:2.5,    len:29.25,  qty:4,  c:'#e74c3c' },
   sqal: { n:'Sq apron long', wid:2.5, len:33.5, qty:2, c:'#8e44ad' },
   sqas: { n:'Sq apron short', wid:2.5, len:32, qty:2, c:'#af7ac5' },
   post: { n:'Hinge post', wid:2.5, len:20, qty:2, c:'#7f8c8d' },
-  xr:   { n:'Cross rail', wid:2.5, len:8.75, qty:4, c:'#607d8b' }
+  xr:   { n:'Cross rail', wid:2.5, len:8.75, qty:3, c:'#607d8b' }
 };
 
 const col = (...p) => ({ p });
@@ -90,9 +90,9 @@ const SHEETS = [
 const boards = (size, w, list) => list.map((pieces, i) => (
   { name: `${size} #${i + 1}`, w, h: 96, board: true, rows: pieces.split(' ').map(k => row(col(k))) }));
 SHEETS.push(...boards('1x3', 2.5, [
-  'str sqn sqas', 'gls sqn apr', 'apr str leg', 'leg sqas sqal', 'sqn sqal leg',
-  'sqn ghs ghs xr', 'leg gls post rail', 'post rail rail rail xr xr xr'
-]), ...boards('1x4', 3.5, ['sqw sqw', 'sqw sqw']));
+  'sqal sqas sqn', 'sqal sqas sqn', 'apr apr ghs xr', 'str str ghs xr',
+  'sqn sqn post rail', 'post rail rail rail xr'
+]), ...boards('1x4', 3.5, ['sqw sqw sqw', 'sqw leg leg', 'leg leg gls', 'gls']));
 
 // --- geometry -------------------------------------------------------------
 const colW = c => Math.max(...c.p.map(k => PARTS[k].wid));
@@ -283,16 +283,16 @@ function group(x, y, z) {
 slab(scene, 12, 40, 0, 29.625, 0, []);
 for (const s of [-1, 1]) {
   const x = s * 4.75;
-  for (const e of [-1, 1]) leg(scene, 'z', e * 15.5, e, 2.5, 1.75, x); // taper the outer edge: stretcher joint stays square
-  box(scene, 0.75, 2.5, 31, x, 28, 0);
-  box(scene, 0.75, 2.5, 31, x, 5.5, 0);
+  for (const e of [-1, 1]) leg(scene, 'z', e * 14.5, e, 3.5, 2, x); // taper the outer edge: stretcher joint stays square
+  box(scene, 0.75, 2.5, 29, x, 28, 0);
+  box(scene, 0.75, 2.5, 29, x, 5.5, 0);
   box(scene, 0.75, 20, 2.5, x, 16.75, s); // post behind the gate hinge
 }
-// Cross rails: two low ones set in for foot room, two under the top at the ends.
+// Cross rails: two low ones set in for foot room, one under the top in the middle.
 for (const s of [-1, 1]) {
   box(scene, 8.75, 2.5, 0.75, 0, 5.5, s * 7.625);
-  box(scene, 8.75, 2.5, 0.75, 0, 28, s * 15.125);
 }
+box(scene, 8.75, 2.5, 0.75, 0, 28, 0);
 // Optional shelf, not in the cut plan: low-ended frame with a 1/4" plywood bottom, 23" clear underneath.
 const shelf = group(0, 0, 0);
 box(shelf, 8.75, 0.25, 34, 0, 23.125, 0);
@@ -307,8 +307,8 @@ const sides = [-1, 1].map(s => {
   slab(leaf, 26, 40, s * 13, 0.375, 0, [[s, -1], [s, 1]]);
   const g = group(s * 5.5, 0, s * 1.625); // local +x runs along the gate from its pivot
   box(g, 2.5, 28.75, 0.75, 0.875, 14.875, 0);          // hinge stile
-  leg(g, 'x', 17.125, 1, 2.5, 1.75, 0);                 // leg stile, outer edge tapers
-  for (const y of [5.5, 28]) box(g, 15, 2.5, 0.75, 9.625, y, 0);
+  leg(g, 'x', 16.125, 1, 3.5, 2, 0);                 // leg stile, outer edge tapers
+  for (const y of [5.5, 28]) box(g, 14, 2.5, 0.75, 9.125, y, 0);
   return { s, leaf, g };
 });
 
