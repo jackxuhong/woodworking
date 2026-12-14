@@ -64,7 +64,7 @@ Legs taper below 26 1/4" from 3" wide to 1 3/4" at the floor: the outer edge on 
 ## Construction
 
 1. **Cabinet sides.** Join each apron between two legs, with the stretcher between the legs near the floor and the hinge post between stretcher and apron, behind where the gate hinge goes. Glue and pocket screws, pocket holes on the inside face.
-2. **Cabinet.** Join the two sides with the two shelves, their tops 7" and 18" above the floor. Screw the side walls to the legs and posts, then fit the end walls between them. The shelves are what hold the two sides together.
+2. **Cabinet.** Join the two sides with the two shelves, their tops 7" and 18" above the floor. Screw the side walls to the legs and posts, then fit the end walls between them. The shelves are what hold the two sides together. For more foot room, the lower shelf can be swapped for one 3 × 8 3/4 cross rail on edge, screwed between the stretchers at the middle (skip 1 shelf, 2 side walls and 2 end walls). It is less stiff than the shelf.
 3. **Centre top.** Screw up into it through the aprons. It overhangs 2" at each end and 7/8" at each side.
 4. **Gates.** Two stiles and two rails each. Hinge to opposite cabinet faces (screwing into apron, post and stretcher), pivot 16" from one end of the cabinet (mirrored on the other face) so the open gate sits near the middle of the leaf. The hinge stile is 1/2" short so it doesn't drag.
 5. **Leaves.** Three drop-leaf hinges each. Add a stop block under each leaf where the open gate should land.

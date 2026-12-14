@@ -37,6 +37,8 @@
   <button data-pose="1,1">Fully open (8)</button>
   <label>Corner radius <input type="range" id="radius" min="0" max="6" step="0.5" value="2"> <output id="radiusOut">2"</output></label>
   <label><input type="checkbox" id="taper" checked> Tapered legs</label>
+  <label><input type="checkbox" id="lower" checked> Lower shelf (off: centre cross rail)</label>
+  <label><input type="checkbox" id="chairsOn" checked> Chairs</label>
   <label><input type="checkbox" id="join" checked> Join when the right leaf is up</label>
   <label>Left side <input type="range" id="left" min="0" max="1" step="0.01" value="1"></label>
   <label>Right side <input type="range" id="right" min="0" max="1" step="0.01" value="1"></label>
@@ -288,11 +290,15 @@ for (const s of [-1, 1]) {
   box(scene, 0.75, 19.25, 3, x, 16.625, s * 0.5); // post behind the gate hinge
 }
 // Two shelves with 2" walls. 34" long so they stay inside the tapered legs.
+const lower = new THREE.Group(), rail = new THREE.Group();
+scene.add(lower, rail);
+box(rail, 8.75, 3, 0.75, 0, 5.5, 0); // replaces the lower shelf, between the stretchers under the hinge posts
 for (const y of [6.25, 17.25]) {
-  box(scene, 8.75, 0.75, 34, 0, y + 0.375, 0);
+  const p = y < 10 ? lower : scene;
+  box(p, 8.75, 0.75, 34, 0, y + 0.375, 0);
   for (const s of [-1, 1]) {
-    box(scene, 0.75, 2, 34, s * 4, y + 1.75, 0);
-    box(scene, 7.25, 2, 0.75, 0, y + 1.75, s * 16.625);
+    box(p, 0.75, 2, 34, s * 4, y + 1.75, 0);
+    box(p, 7.25, 2, 0.75, 0, y + 1.75, s * 16.625);
   }
 }
 
@@ -319,11 +325,43 @@ for (const e of [-1, 1]) {
   box(square, 0.75, 3, 32, e * 16.375, 27.75, 0);
 }
 
+// Chairs, for scale only (no cut plan): 17 x 17 seat at 18", back to 36". Local -z faces the table.
+const seat = mat(0x54341f);
+const chairs = Array.from({ length: 10 }, () => {
+  const g = group(0, 0, 0);
+  box(g, 17, 1, 17, 0, 17.5, 0, seat);
+  for (const x of [-7.5, 7.5]) {
+    box(g, 1.5, 17, 1.5, x, 8.5, -7.5);
+    box(g, 1.5, 36, 1.5, x, 18, 7.75);
+  }
+  box(g, 13.5, 5, 0.75, 0, 32, 7.75);
+  return g;
+});
+// Seats are 3" outside the top's edge. Nobody sits at x = 0: the cabinet end leaves no knee room.
+function seatChairs(up, joined, sx) {
+  const spots = [[sx, 23, 0], [sx, -23, Math.PI], [sx + 23, 0, Math.PI / 2]]; // [x, z, turn]
+  if (!joined) spots.push([sx - 23, 0, -Math.PI / 2]);
+  sides.forEach(({ s }, i) => {
+    if (!up[i]) return;
+    spots.push([s * 19, 23, 0], [s * 19, -23, Math.PI]);
+    if (!(joined && s === 1)) spots.push([s * 35, 0, s * Math.PI / 2]);
+  });
+  chairs.forEach((c, i) => {
+    c.visible = chairsOn.checked && i < spots.length;
+    if (!c.visible) return;
+    const [x, z, turn] = spots[i];
+    c.position.set(x, 0, z);
+    c.rotation.y = turn;
+  });
+}
+
 // Each side slider: first half lifts the leaf, second half swings the gates out under it.
 // (The gates can't swing while the leaf hangs in front of them.)
 const inputs = ['left', 'right'].map(id => document.getElementById(id));
 const join = document.getElementById('join');
 const taper = document.getElementById('taper');
+const lowerBox = document.getElementById('lower');
+const chairsOn = document.getElementById('chairsOn');
 const radius = document.getElementById('radius');
 radius.addEventListener('input', () => {
   document.getElementById('radiusOut').textContent = radius.value + '"';
@@ -344,11 +382,15 @@ function pose() {
     g.rotation.y = Math.atan2(s * Math.cos(a), s * Math.sin(a));
   });
   // Joined: square's edge meets the right leaf end (x = 32). Otherwise it stands apart.
-  square.position.x = join.checked && +inputs[1].value === 1 ? 52 : 76;
+  const up = inputs.map(el => +el.value === 1), joined = join.checked && up[1];
+  square.position.x = joined ? 52 : 76;
+  seatChairs(up, joined, square.position.x);
   for (const { mesh, tapered } of legs) mesh.visible = tapered === taper.checked;
+  lower.visible = lowerBox.checked;
+  rail.visible = !lowerBox.checked;
   renderer.render(scene, camera);
 }
-[...inputs, join, taper].forEach(el => el.addEventListener('input', pose));
+[...inputs, join, taper, lowerBox, chairsOn].forEach(el => el.addEventListener('input', pose));
 document.querySelectorAll('[data-pose]').forEach(b => b.onclick = () => {
   b.dataset.pose.split(',').forEach((v, i) => inputs[i].value = v);
   pose();
