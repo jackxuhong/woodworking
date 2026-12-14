@@ -40,6 +40,7 @@
   <label><input type="checkbox" id="chairsOn"> Chairs</label>
   <label><input type="checkbox" id="dimsOn" checked> Measurements</label>
   <label><input type="checkbox" id="shelfOn"> Shelf (option, not in cut plan)</label>
+  <label><input type="checkbox" id="xray"> See-through tops (hinges are red)</label>
   <label><input type="checkbox" id="join" checked> Join when the right leaf is up</label>
   <label>Left side <input type="range" id="left" min="0" max="1" step="0.01" value="1"></label>
   <label>Right side <input type="range" id="right" min="0" max="1" step="0.01" value="1"></label>
@@ -225,6 +226,7 @@ const room = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),
 const oak = new THREE.MeshStandardMaterial({ map: oakTexture(), roughness: 0.32, envMap: room, envMapIntensity: 0.55 });
 const white = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x999999 });
 const edge = new THREE.LineBasicMaterial({ color: 0x8a817a });
+const hinge = new THREE.MeshBasicMaterial({ color: 0xe0301f }); // unlit, so it stays bright underneath
 
 function box(parent, w, h, d, x, y, z, m = white) {
   return solid(parent, new THREE.BoxGeometry(w, h, d), x, y, z, m);
@@ -311,6 +313,17 @@ const sides = [-1, 1].map(s => {
   for (const y of [5.5, 27.75]) box(g, 14, 2.5, 0.75, 9.5, y, 0.375);
   box(g, 3.5, 0.25, 0.75, 18.25, 29.125, 0.375);          // spacer: brings the leg up to the leaf
   box(leaf, 3, 0.5, 0.5, s * 17.25, -0.25, s * 3);        // stop for the open leg
+  // Hinges, in red. Leaf: three butt hinges under the joint. Gate: two door hinges at the pin corner.
+  for (const z of [-13, 0, 13]) {
+    box(scene, 0.7, 0.08, 2, s * 5.65, 29.21, z, hinge);
+    box(leaf, 0.7, 0.08, 2, s * 0.35, -0.04, z, hinge);
+    solid(scene, new THREE.CylinderGeometry(0.12, 0.12, 2).rotateX(Math.PI / 2), s * 6, 29.15, z, hinge);
+  }
+  for (const y of [7, 26.5]) {
+    box(scene, 0.1, 3, 1.5, s * 5, y, s * 1.25, hinge); // flap on the cabinet face
+    box(g, 1.5, 3, 0.1, 0.75, y, 0, hinge);              // flap on the gate
+    solid(scene, new THREE.CylinderGeometry(0.2, 0.2, 3), s * 5, y, s * 2, hinge);
+  }
   return { s, leaf, g };
 });
 
@@ -426,6 +439,7 @@ const taper = document.getElementById('taper');
 const chairsOn = document.getElementById('chairsOn');
 const dimsOn = document.getElementById('dimsOn');
 const shelfOn = document.getElementById('shelfOn');
+const xray = document.getElementById('xray');
 const radius = document.getElementById('radius');
 radius.addEventListener('input', () => {
   document.getElementById('radiusOut').textContent = radius.value + '"';
@@ -449,12 +463,13 @@ function pose() {
   const up = inputs.map(el => +el.value === 1), joined = join.checked && up[1];
   square.position.x = joined ? 52 : 76;
   shelf.visible = shelfOn.checked;
+  Object.assign(oak, { transparent: xray.checked, opacity: xray.checked ? 0.25 : 1, depthWrite: !xray.checked, needsUpdate: true });
   seatChairs(up, joined, square.position.x);
   measure(up, joined, square.position.x);
   for (const { mesh, tapered } of legs) mesh.visible = tapered === taper.checked;
   renderer.render(scene, camera);
 }
-[...inputs, join, taper, chairsOn, dimsOn, shelfOn].forEach(el => el.addEventListener('input', pose));
+[...inputs, join, taper, chairsOn, dimsOn, shelfOn, xray].forEach(el => el.addEventListener('input', pose));
 document.querySelectorAll('[data-pose]').forEach(b => b.onclick = () => {
   b.dataset.pose.split(',').forEach((v, i) => inputs[i].value = v);
   pose();
