@@ -315,10 +315,10 @@ const sides = [-1, 1].map(s => {
   box(g, 3.5, 0.25, 0.75, 18.25, 29.125, 0.375);          // spacer: brings the leg up to the leaf
   box(leaf, 3, 0.5, 0.5, s * 17.25, -0.25, s * 3);        // stop for the open leg
   // Hinges, in red. Leaf: three butt hinges under the joint. Gate: two door hinges at the pin corner.
-  for (const z of [-13, 0, 13]) {
-    box(scene, 0.7, 0.08, 2, s * 5.65, 29.21, z, hinge);
-    box(leaf, 0.7, 0.08, 2, s * 0.35, -0.04, z, hinge);
-    solid(scene, new THREE.CylinderGeometry(0.12, 0.12, 2).rotateX(Math.PI / 2), s * 6, 29.15, z, hinge);
+  for (const z of [-12.5, 0, 12.5]) {
+    box(scene, 0.98, 0.08, 3, s * 5.51, 29.21, z, hinge);
+    box(leaf, 0.98, 0.08, 3, s * 0.49, -0.04, z, hinge);
+    solid(scene, new THREE.CylinderGeometry(0.12, 0.12, 3).rotateX(Math.PI / 2), s * 6, 29.15, z, hinge);
   }
   for (const y of [7, 26.5]) {
     box(scene, 0.1, 3, 1.5, s * 5, y, s * 1.25, hinge); // flap on the cabinet face

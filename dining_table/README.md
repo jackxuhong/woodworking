@@ -67,7 +67,7 @@ The leaf hinges need no mortising: they sit on the surface with their pins hangi
 
 | Where | Hinge | Qty |
 |---|---|---|
-| Leaf to centre top | Plain butt hinge, about 2" long, each side no wider than 7/8". **Not** a drop-leaf hinge. | 6 (3 per leaf: 7" from each end and in the middle) |
+| Leaf to centre top | Plain butt hinge, 3" long, each side no wider than 1" (the cabinet face is 1" in from the joint). Screws no longer than 5/8". **Not** a drop-leaf hinge. | 6 (3 per leaf: centred 7 1/2" from each end and in the middle) |
 | Gate to cabinet | Door hinge, 3" or 3 1/2" (no-mortise type if you don't want to chisel) | 4 (2 per gate: near the top and bottom) |
 
 Because the pin is below the joint, the leaf swings down without its edge touching the centre top. The gate hinges are hung like door hinges. One flap screws to the cabinet face, the other to the face of the hinge stile that lies against it, with the knuckle just past the end of the gate. Closed, the flaps fold together between gate and cabinet; open, they make an L. The top hinge lands on the apron and hinge post, the bottom one on the post and stretcher.
@@ -84,7 +84,7 @@ Nothing goes under the leaf except the stop.
 - **Stop:** a 1/2" square strip of poplar offcut, about 3" long, glued and screwed under the leaf against the far face of the open leg. Hang the gates first and mark it from the leg, since the position depends on the hinge (about 2 3/4" to 3" from the middle of the leaf's length).
 - **Locking bolt:** a small spring-loaded barrel bolt, about 2" long and no wider than 3/4", screwed upright to the outer edge of the gate leg near the top, with 5/8" screws. It goes up at least 1/4" past the spacer into a hole in the leaf (about 3/8" deep), which locks the leg in both directions. Pull it down before closing the gate. A rounded tip lets it ride under the leaf and snap in by itself; with a flat tip, hold it down while you open the gate. Hang the gate first and mark the hole from the bolt. If the bolt has no spring, choose one whose knob turns into a notch, so it can't drop by itself.
 
-The leg with its spacer crosses under the joint 14 1/2" to 18" from the middle of the leaf, which is why the end hinges sit 7" in. The gate rails and hinge stile stay 1/4" short and pass under the other hinges.
+The leg with its spacer crosses under the joint 14 1/2" to 18" from the middle of the leaf, which is why the end hinges sit 7 1/2" in: each 3" hinge spans 11" to 14" from the middle, 1/2" short of the leg. The gate rails and hinge stile stay 1/4" short and pass under the other hinges.
 
 **Buy the hinges first** and measure how far the pin sticks down. If it's more than 3/16", make the gates shorter and the spacer thicker to match.
 

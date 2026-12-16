@@ -69,8 +69,8 @@ function joint() {
     v.rect(4.25, 26.5, 0.75, 2.75, PINE) +
     v.rect(5, 26.5, 0.75, 2.5, PINE) +
     v.poly([[6, 29.25], [9, 29.25], [9, 30], [6, 30]].map(turn), WOOD) +
-    flap([[5.13, 29.19], [6, 29.19], [6, 29.25], [5.13, 29.25]]) +
-    flap([[6, 29.19], [6.87, 29.19], [6.87, 29.25], [6, 29.25]].map(turn)) +
+    flap([[5.02, 29.19], [6, 29.19], [6, 29.25], [5.02, 29.25]]) +
+    flap([[6, 29.19], [6.98, 29.19], [6.98, 29.25], [6, 29.25]].map(turn)) +
     v.dot(px, py, r, HINGE) +
     v.text(3.2, 29.55, 'centre top') + v.text(4.625, 26.7, 'apron', 'middle') + v.text(5.375, 27.6, 'gate', 'middle') +
     v.text(6.35, 28.75, 'pin hangs below the joint') +
@@ -78,7 +78,7 @@ function joint() {
   const gap = 0.25 - p;
   $('pinOut').textContent = frac(p);
   $('verdict').innerHTML =
-    (gap > 0 ? `The gate rails pass under the pin (${frac(gap)} to spare). The leg with its spacer misses the end hinges, which sit 7" in from the ends of the leaf.`
+    (gap > 0 ? `The gate rails pass under the pin (${frac(gap)} to spare). The leg with its spacer misses the end hinges, which sit 7 1/2" in from the ends of the leaf.`
               : `<b>The gate would hit the pin: cut the gate stiles ${frac(0.0625 - gap)} shorter and make the spacer that much thicker.</b>`);
 }
 
@@ -101,11 +101,11 @@ function gate() {
   $('plan').innerHTML =
     v.rect(6, -17.4, 21, 24, 'none', { 'stroke-dasharray': '6 4', stroke: WOOD, 'stroke-width': 2 }) +
     v.rect(4.25, -16, 0.75, 22, PINE) +
-    [0, -13].map(z => v.rect(5.75, z - 1, 0.5, 2, HINGE, { stroke: 'none' })).join('') +
+    [0, -12.5].map(z => v.rect(5.75, z - 1.5, 0.5, 3, HINGE, { stroke: 'none' })).join('') +
     v.rect(21.5, 2.75, 3.5, 0.5, PAD) +
     part(0, 2.5, PINE) + part(2.5, 16.5, '#e4e0d8') + part(16.5, 20, PAD) +
     v.dot(5, 2, 0.3, HINGE) +
-    v.text(6.6, -13.3, 'leaf hinges, above the gate') +
+    v.text(6.6, -12.8, 'leaf hinges, above the gate') +
     v.text(3.9, -6, 'cabinet face', 'end') + v.text(5.5, 3.2, 'hinge') + v.text(23.25, 4, 'stop', 'middle') +
     v.text(15, 5.3, 'outline of the raised leaf', 'middle') + v.text(...at(18.25, -1.2), 'leg + spacer', 'middle');
 
